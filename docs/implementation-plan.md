@@ -2,7 +2,7 @@
 
 ## Repository hygiene and sustainable development
 
-**Planning record.** This is the maintenance roadmap for the next bounded specification. The released application starter is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2). Existing applications select their own changes. Implementation, promotion and adoption are separate decisions. At activation, use the existing [specification workflow](reference/specification-operations.md). Its task ledger owns completion.
+**Accepted plan.** The owner approved this roadmap and its execution sequence for the next bounded maintenance specification. The released application starter is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2). Existing applications select their own changes. Implementation, promotion and adoption are separate decisions. At activation, use the existing [specification workflow](reference/specification-operations.md). Its task ledger owns completion.
 
 ### Order and effort
 
@@ -42,6 +42,8 @@ These estimates cover active work. Release decisions, access waits and applicati
 ### How to verify the proposed improvements
 
 Use the existing checkpoints and review. These observations belong to the affected change or release.
+
+**Verification environment.** The supported engineering environment is GitHub Codespaces running Linux. During scheduled maintenance, run the applicable regression suite, packaging checks and greenfield and brownfield adoption scenarios there. Bind each Linux verdict to its tested revision, environment and observed result. Native Windows and Astra Work serve coordination, planning, research and review. The earlier Windows failures reproduced on that host’s baseline. Their scope is Windows. Any Windows compatibility work requires an explicit supported-platform requirement. [Earlier verification record](https://github.com/Levi-Breedlove/starter-template/pull/4)
 
 | Outcome | Observable result |
 | --- | --- |
