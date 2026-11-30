@@ -1,14 +1,16 @@
 # Current handoff
 
-**Final review candidate** 0005-repository-documentation
+**Published baseline.** The released starter is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2). The [maintenance roadmap](../docs/implementation-plan.md#repository-hygiene-and-sustainable-development) records the proposed next specification and its trigger.
 
-The approved concise README and relocated first-feature walkthrough passed final offline checks. The exact distribution commit is `39ce568f39b24d8fcb746748e16c5054f602db89` with tree `13eeac6cf379c34d96d1dfe1d30fcca94fb73b91`. Both documentation tasks are verified. The next action is the owner's release decision for this candidate. [Closeout report](../evidence/0005-repository-documentation/closeout-review.md) · [Task ledger](../specs/0005-repository-documentation/tasks.md)
+## Earlier v1.0.1 review candidate
+
+The approved concise README and relocated first-feature walkthrough passed final offline checks. The exact distribution commit is `39ce568f39b24d8fcb746748e16c5054f602db89` with tree `13eeac6cf379c34d96d1dfe1d30fcca94fb73b91`. Both documentation tasks are verified. At that checkpoint, the next action was the owner's release decision for that candidate. [Closeout report](../evidence/0005-repository-documentation/closeout-review.md) · [Task ledger](../specs/0005-repository-documentation/tasks.md)
 
 ## Earlier documentation candidate
 
 The two v1.0.1 documentation tasks are verified. Open the work by its explicit ID. The developer README now follows one appointment-booking retry from its requirement to illustrative evidence. The revised local application commit is `eb9e4ba5cc09038fc175bfec4653a1cfcc55c201` and its reproducible tree is `34a1aaeff6fbbcd42738037f99168bd3fd0205ec`. All 207 regressions and seven adoption scenarios passed. [Revised candidate review](../evidence/0005-repository-documentation/walkthrough-review.md) · [Task ledger](../specs/0005-repository-documentation/tasks.md)
 
-**Next decision** Review the documentation patch for approval. GitHub still distributes tagged v1.0.0 from `template`. Optional AWS Emulator runtime remains unverified. [Changelog](../CHANGELOG.md) · [Distribution procedure](../docs/distribution.md)
+**Decision at that checkpoint.** The documentation patch was awaiting approval and `template` served v1.0.0. Optional AWS Emulator runtime remains unverified. [Changelog](../CHANGELOG.md) · [Distribution procedure](../docs/distribution.md)
 
 ## Released v1.0.0 baseline
 
