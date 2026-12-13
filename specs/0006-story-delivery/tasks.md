@@ -2,8 +2,8 @@
 
 ### T-001 — Resume the first demonstrable user outcome
 
-- [ ] T-001 complete
-- Activity: ready
+- [x] T-001 complete
+- Activity: complete
 - Contract / design: REQ-001, REQ-002 / DES-001
 - Prerequisites: none
 - Story: Engineer resumes the selected user outcome
@@ -16,8 +16,8 @@
 
 ### T-002 — Show remaining effort without losing the consultation
 
-- [ ] T-002 complete
-- Activity: ready
+- [x] T-002 complete
+- Activity: complete
 - Contract / design: REQ-003, REQ-004 / DES-002
 - Prerequisites: T-001
 - Dependency reason: The concise forecast and consultation use the verified task selection.
@@ -31,8 +31,8 @@
 
 ### T-003 — Verify the distributable workflow
 
-- [ ] T-003 complete
-- Activity: ready
+- [x] T-003 complete
+- Activity: complete
 - Contract / design: REQ-005 / DES-003
 - Prerequisites: T-001, T-002
 - Dependency reason: The distribution includes both changes.
