@@ -16,6 +16,87 @@ def run(*args, cwd):
 
 
 class DistributionTest(unittest.TestCase):
+    def test_packaged_booking_correction_and_resume(self):
+        """Exercise the installed CLI on a synthetic, pre-existing local contract."""
+        from datetime import datetime, timezone
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as directory:
+            app = Path(directory) / "booking"
+            run(sys.executable, "-B", "scripts/package_template.py", "--output", str(app), cwd=ROOT)
+
+            def cli(*args):
+                return run(sys.executable, "-B", ".aws-workflow/scripts/workflow.py", *args, cwd=app)
+
+            # A sequential, in-memory example. No concurrency or cloud claim.
+            service = app / "src/booking.py"
+            service.write_text("def reserve(slots, time, name):\n    slots[time] = name\n    return True\n")
+            probe = app / "check_booking.py"
+            probe.write_text(
+                "from src.booking import reserve\nslots = {}\n"
+                "assert reserve(slots, 9, 'A')\nassert not reserve(slots, 9, 'B')\n"
+                "assert slots == {9: 'A'}\nprint('Confirmed A, rejected B, retained A')\n")
+            check = [sys.executable, "-B", probe.name]
+            failed = subprocess.run(check, cwd=app, capture_output=True, text=True)
+            self.assertIn("AssertionError", failed.stderr)
+            cli("new", "0001-booking", "--title", "Keep the first booking", "--route", "quick",
+                "--spec-format", "existing", "--mode", "brownfield", "--activate")
+            spec = app / "specs/0001-booking"
+            (spec / "requirements.md").write_text("## REQ-001 — Keep the first confirmed booking\n")
+            (spec / "design.md").write_text("## DES-001 — Reject occupied times before writing\n")
+            ledger = spec / "tasks.md"
+            ledger.write_text("""### T-001 — Preserve the first booking
+
+- [ ] T-001 complete
+- Activity: ready
+- Contract / design: REQ-001 / DES-001
+- Prerequisites: none
+- Story: Customer reserves an available time
+- Priority: 1
+- Outcome stage: first
+- Acceptance: Confirm the first reservation.
+- Rejection: Reject another booking without overwriting the first.
+- Verification: CHK-001
+
+## Checks
+
+| CHK-001 | REQ-001 | T-001 | Confirm once and preserve the original. |
+""")
+            meta = spec / "work.json"
+            data = json.loads(meta.read_bytes())
+            data["delivery"] = {"focus": "T-001", "minutes": {"T-001": {
+                "owner": 5, "implementation": 25, "review": 10, "rework": 5, "wait": 15}}}
+            meta.write_text(json.dumps(data))
+            cli("advance", "--to", "tasks")
+            cli("review", "--artifact", "tasks", "--outcome", "accepted", "--decision-ref",
+                "Synthetic fixture only", "--reviewer", "Fixture", "--authority", "delegated")
+            cli("advance", "--to", "implementation")
+            summary = cli("status", "--brief")
+            self.assertIn("Remaining active estimate  45", summary)
+            self.assertIn("15 known wait", summary)
+            self.assertIn("Reject another booking", summary)
+            self.assertEqual(summary, cli("status", "--brief"))
+            service.write_text(service.read_text().replace("    slots[time] = name",
+                               "    if time in slots:\n        return False\n    slots[time] = name"))
+            result = run(*check, cwd=app)
+            self.assertIn("Confirmed A, rejected B, retained A", result)
+            (app / "evidence/result.txt").write_text(result)
+            cli("evidence", "--check", "CHK-001", "--record", "evidence/result.txt", "--result", "pass",
+                "--method", "Sequential booking check", "--environment", "Temporary local fixture",
+                "--candidate", hashlib.sha256(service.read_bytes()).hexdigest(),
+                "--observed-at", datetime.now(timezone.utc).isoformat(), "--input", "src/booking.py",
+                "--input", "check_booking.py")
+            ledger.write_text(ledger.read_text().replace("[ ]", "[x]").replace("Activity: ready", "Activity: complete"))
+            cli("advance", "--to", "verification")
+            cli("advance", "--to", "complete")
+            self.assertIn("1/1 verified", cli("status", "--brief"))
+            self.assertNotIn("45", cli("status", "--brief"))
+            (spec / "requirements.md").write_text("## REQ-001 — Offer a waitlist on conflict\n")
+            stale = json.loads(cli("status", "--json"))
+            self.assertEqual(stale["delivery"]["suggestions"], [])
+            self.assertFalse(stale["tasks"][0]["completion_valid"])
+            self.assertIn("stale-review", {i["code"] for i in stale["issues"]})
+
     def test_direct_template_and_brownfield_adoption(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)

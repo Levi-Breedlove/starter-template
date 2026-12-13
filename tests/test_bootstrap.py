@@ -47,6 +47,7 @@ class BootstrapTests(unittest.TestCase):
             "templates/work.json": '{"schema_version": 1}\n',
             "workflow_engine/__init__.py": '"""Fixture package; not a runtime integration test."""\n',
             "workflow_engine/engine.py": "# Required fixture implementation module\n",
+            "workflow_engine/delivery.py": "# Required delivery projection module\n",
             "workflow_engine/context.py": "# Required fixture context projection module\n",
             "workflow_engine/specifications.py": "# Required fixture specification operations module\n",
             "workflow_engine/runner.py": "# Required fixture execution module\n",
@@ -307,7 +308,7 @@ class BootstrapTests(unittest.TestCase):
             bootstrap.build_plan(package, self.base / "unused", "greenfield")
 
     def test_missing_required_runtime_module_blocks_before_writes(self):
-        for name in ("engine.py", "context.py", "specifications.py", "runner.py", "doctor.py"):
+        for name in ("engine.py", "delivery.py", "context.py", "specifications.py", "runner.py", "doctor.py"):
             with self.subTest(module=name):
                 path = self.source / "workflow_engine" / name
                 original = path.read_bytes()

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "0006-story-delivery",
+  "title": "Consult once and resume verified user outcomes",
+  "mode": "brownfield",
+  "route": "quick",
+  "phase": "implementation",
+  "artifacts": {
+    "requirements": "requirements.md",
+    "design": "design.md",
+    "tasks": "tasks.md"
+  },
+  "context_files": [
+    "project/brief.md",
+    "delivery/current-handoff.md",
+    "project/adoption-report.md",
+    "delivery/environment-capabilities.md"
+  ],
+  "facts": [
+    {
+      "id": "F-001",
+      "kind": "supplied",
+      "statement": "Retain one guided consultation, prioritize verified user outcomes and distinguish active delivery effort from elapsed waits. Preserve review, task, deployment and cost authority.",
+      "source": "User-provided initialization (--idea)."
+    }
+  ],
+  "questions": [],
+  "reviews": [
+    {
+      "id": "REV-001",
+      "artifact": "tasks",
+      "outcome": "accepted",
+      "decision_ref": "evidence/0006-story-delivery/review.md",
+      "reviewer": "Codex, delegated technical plan review",
+      "authority": "delegated",
+      "recorded_at": "2026-12-13T08:18:34.387633+00:00",
+      "snapshot_policy": "canonical-plan-v1",
+      "hashes": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041",
+        "specs/0006-story-delivery/tasks.md": "2b23192fda2bfcf0f1981619b3e1e5567fd21ce4c77f8ac3325ce1377341bce7"
+      }
+    }
+  ],
+  "evidence": [],
+  "spec_format": "ears",
+  "specification_policy": {
+    "analysis": "required",
+    "properties": "required"
+  }
+}

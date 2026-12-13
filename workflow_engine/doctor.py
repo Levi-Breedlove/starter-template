@@ -18,7 +18,7 @@ from .engine import CONTEXT_DEFAULTS, MANIFEST, WorkflowError, context_record_ke
 
 RUNTIME_FILES = (
     "scripts/workflow.py", "workflow_engine/__init__.py", "workflow_engine/engine.py",
-    "workflow_engine/context.py", "workflow_engine/specifications.py",
+    "workflow_engine/delivery.py", "workflow_engine/context.py", "workflow_engine/specifications.py",
     "workflow_engine/runner.py", "workflow_engine/doctor.py", "workflow_engine/native_preflight.py",
 )
 AWS_GUIDES = ("guide/02-aws-guidance-and-access.md", "guide/08-aws-emulator.md")

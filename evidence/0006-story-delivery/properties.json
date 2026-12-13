@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "operation": "properties",
+  "request_id": "dbcf2451fec15a55c666a764b3fa2efed74b34d48b89c5f31a3de08c78ab3669",
+  "input_hashes": {
+    "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041",
+    "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee"
+  },
+  "context_fingerprint": "8549fc148d768501c8dfe33fc13ca40fd470d0b664702dbc842626f723c2ffc4",
+  "reviewer": "Codex, implementing engineer",
+  "observed_at": "2026-12-13T08:18:33.992325+00:00",
+  "review_ref": "evidence/0006-story-delivery/review.md",
+  "summary": "Prioritize only eligible tasks. Keep unknown effort and external proof explicit. Preserve the legacy path.",
+  "properties": [
+    {
+      "id": "PROP-001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "statement": "Only eligible selections lead",
+      "preconditions": "Four alternatives or a blocked focus",
+      "strategy": "property-based",
+      "verification": "Compare packet order for every permutation and reject blocked selections.",
+      "task_ids": [
+        "T-001"
+      ],
+      "check_ids": [
+        "CHK-001"
+      ],
+      "source": "evidence/0006-story-delivery/review.md"
+    },
+    {
+      "id": "PROP-002",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "statement": "The story stays attached to its success and denial",
+      "preconditions": "Story fields opt in",
+      "strategy": "contract",
+      "verification": "Validate story fields, hard dependencies and unchanged legacy plans.",
+      "task_ids": [
+        "T-001"
+      ],
+      "check_ids": [
+        "CHK-001"
+      ],
+      "source": "evidence/0006-story-delivery/review.md"
+    },
+    {
+      "id": "PROP-003",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "statement": "Active totals exclude waiting and verified work",
+      "preconditions": "A mix of priced and unpriced tasks",
+      "strategy": "example",
+      "verification": "Compare hand-calculated totals and invalid or unavailable inputs.",
+      "task_ids": [
+        "T-002"
+      ],
+      "check_ids": [
+        "CHK-002"
+      ],
+      "source": "evidence/0006-story-delivery/review.md"
+    },
+    {
+      "id": "PROP-004",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "statement": "Consultation recovers decisions once",
+      "preconditions": "New request and resumed feature",
+      "strategy": "example",
+      "verification": "Review saved answers and verify the recommendation and question limits.",
+      "task_ids": [
+        "T-002"
+      ],
+      "check_ids": [
+        "CHK-002"
+      ],
+      "source": "evidence/0006-story-delivery/review.md"
+    },
+    {
+      "id": "PROP-005",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "statement": "Adoption preserves local ownership",
+      "preconditions": "Build two clean distributions",
+      "strategy": "integration",
+      "verification": "Compare hashes and modes, inspect repeat brownfield adoption and run checks.",
+      "task_ids": [
+        "T-003"
+      ],
+      "check_ids": [
+        "CHK-003"
+      ],
+      "source": "evidence/0006-story-delivery/review.md"
+    }
+  ]
+}

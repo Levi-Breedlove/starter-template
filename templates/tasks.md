@@ -23,15 +23,22 @@ For newly structured work, ensure the recorded `analyze` response is current and
 
 ## Implementation tasks
 
+Generate one complete user outcome before expanding adjacent work. Include UI, backend, state, access checks and the failure path where applicable. Extract only genuinely shared setup. Keep a preferred sequence out of Prerequisites. Identify disjoint paths and the person integrating related work. Use the [story field guide](../docs/reference/efficient-operation.md#select-the-next-outcome) for priorities and effort. Preserve older IDs and contracts on adoption.
+
 ### T-001 — <independently reviewable outcome>
 
 - [ ] T-001 complete
 
 - Activity: ready.
 - Type / required: implementation / required.
+- Story: <user and first visible result or the specific story this enables>
+- Priority: 1
+- Outcome stage: first
 - Contract / design: REQ-001, REQ-002, REQ-003 / DES-001, DES-002, DES-003, DES-004.
 - Prerequisites: none.
-- Scope and exclusions: <bounded change>.
+- Dependency reason: <why a prerequisite prevents a passing demonstration, or none>
+- Scope and exclusions: <affected interfaces and files, write owner and boundaries>.
+- Rejection: <denial or failure to verify and the state that must survive>.
 - Acceptance: <observable outcome>.
 - Verification: CHK-001, CHK-002, CHK-003.
 - Evidence / review: <not recorded; later exact result and review references>.

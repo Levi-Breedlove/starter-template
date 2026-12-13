@@ -17,6 +17,10 @@ For greenfield work, establish product and operating constraints before committi
 
 ### 1. Read before interviewing
 
+When a planner already handled intake, follow its decision links to the current revision. Reuse the accepted subset, its exclusions and outstanding proof. Keep one interview and the existing specification. Reopen only the decision affected by conflicting evidence. A planning handoff confers no execution authority.
+
+Start with the user outcome, your recommendation and why it matters. Explain unfamiliar terms in the context of the work. If a cheaper or simpler approach preserves the agreed outcome, offer it with its tradeoff. Give the developer a concrete next demonstration and a way to tell whether it passed. When no decision remains, continue within the existing scope.
+
 Inspect the available context and relevant code. Classify each material point as an established fact, an engineering implication, a proposed default, or a genuine unresolved decision. Cite its local evidence or decision source. Reuse known answers; ask again only when evidence conflicts or a new circumstance changes their consequence.
 
 Begin with a brief account of the intended outcome, constraints already understood, and the next uncertainty to resolve. A very vague request may need a product question before deeper research. A well-specified request may need no interview questions.
@@ -35,7 +39,7 @@ Recommend an approach and explain why it fits the known requirements. Compare al
 
 ### 3. Interview in small adaptive rounds
 
-Ask **one to three material questions per round**, selected from the remaining uncertainty. Explain the consequence of each and offer a reasoned recommendation when possible. Accept free-form answers, corrections, and a justified deferral. Do not send a fixed questionnaire or ask the user to choose AWS services that Codex can evaluate from the requirements.
+Ask **zero to three material questions per round**. Ask none when the next verified outcome is clear. Explain the consequence of each and offer a reasoned recommendation when possible. Accept free-form answers, corrections, and a justified deferral. Do not send a fixed questionnaire or ask the user to choose AWS services that Codex can evaluate from the requirements.
 
 Questions usually concern missing user journeys, business rules, sensitive data, compatibility promises, delivery priorities, recovery expectations, or spending/access authority. These are areas to investigate, not mandatory questions. Inspect existing answers and research technical facts first. Workload quantities may begin as labeled planning assumptions when safe to revise; a new spending limit or business policy cannot be silently assumed.
 
