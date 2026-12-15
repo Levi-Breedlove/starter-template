@@ -19,6 +19,18 @@ Keep node IDs between 1 and 31 characters, starting with a letter. Use letters, 
 
 Use the [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) archive and compare the [AWS reference diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) for the relevant services. Confirm material service behavior in current AWS documentation. The spacing and line conventions here match Project Scaffolder. They are project choices. The example is illustrative.
 
+## Choose only the views the project needs
+
+| Question | Maintained view | When to use it |
+| --- | --- | --- |
+| Which services participate in the main user outcome? | AWS system architecture in `docs/diagrams/` | Once the AWS design is established. Render the source model as an editable draw.io file and an SVG. |
+| What can start next? | Dependency graph derived from the canonical `tasks.md` | While sequencing work. Leave completion in the task list and derive the visual from its IDs and prerequisites. |
+| Which call fails, retries or crosses an asynchronous boundary? | Sequence diagram alongside the scoped design | When ordering matters. Include the failure path and the observable result. |
+| Where are the network, account and data boundaries? | Separate deployment or data flow view | When a second view would clarify trust, tenancy, routing or failover. Use only evidenced boundaries. |
+| How does a release reach its target and recover? | Pipeline or recovery view linked to the runbook | When a real pipeline or operational procedure exists. Keep release decisions in their existing records. |
+
+Keep lightweight flow or sequence sketches in the feature design using Mermaid. Use the AWS renderer for service and boundary drawings. The [workflow overview](../workflow-architecture.md) and [first-feature walkthrough](../../guide/03-first-feature.md) explain how to work. They do not describe a new application's architecture. For a consequential design choice link the existing decision record with its context, outcome and consequences. Reuse the project review process.
+
 ## Compose the view
 
 - Read left to right. Put the actor outside AWS, followed by the actual entry point, compute and state. Put identity, supporting services and observability in separate lanes. Connect services directly where that is how the workload behaves.

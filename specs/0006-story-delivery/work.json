@@ -4,7 +4,7 @@
   "title": "Consult once and resume verified user outcomes",
   "mode": "brownfield",
   "route": "quick",
-  "phase": "complete",
+  "phase": "implementation",
   "artifacts": {
     "requirements": "requirements.md",
     "design": "design.md",
@@ -147,5 +147,27 @@
   "specification_policy": {
     "analysis": "required",
     "properties": "required"
-  }
+  },
+  "reconciliations": [
+    {
+      "id": "SYNC-0001",
+      "observed_at": "2026-12-15T09:43:06.412984+00:00",
+      "reason": "The Site handoff integration changes the installed renderer, feature guidance, task inspection and tests. Keep December 13 evidence for its own revision and reverify on this branch before release.",
+      "preview_fingerprint": "1abf8289366c1ab32c6607d3b4921e9a514172c1e8d352768614b638f7da5dd3",
+      "from_phase": "complete",
+      "to_phase": "implementation",
+      "changed_paths": [
+        "scripts/bootstrap.py",
+        "tests/test_story_delivery.py",
+        "workflow_engine/delivery.py",
+        "workflow_engine/engine.py",
+        "workflows/feature.md"
+      ],
+      "reopened_tasks": [
+        "T-001",
+        "T-002",
+        "T-003"
+      ]
+    }
+  ]
 }

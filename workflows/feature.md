@@ -36,6 +36,8 @@ Use `scripts/workflow.py analyze <work-id>` to obtain the current source-bound r
 
 ### 3. Design the implementation and its evidence
 
+When the design establishes a service path, follow the [diagram guidance](../docs/reference/architecture-diagrams.md). Reuse the project model if present. On a Site handoff inspect the existing architecture, diagrams and active specification before proposing any additions. Keep the visual, its short text explanation and cited decisions together. For a small change that leaves the architecture intact, link the existing view.
+
 Cover component responsibilities, interfaces, data ownership and lifecycle, request/event paths, errors, security boundaries, operations, costs, and verification at the depth the change needs. Link accepted decisions rather than copying them. Research material AWS guidance through [the existing official toolkit route](../guide/02-aws-guidance-and-access.md). Record sources and estimate assumptions.
 
 For brownfield work, identify the smallest changed surface, compatibility obligations, and any migration/recovery steps. Retain the existing architecture, source layout, IaC ownership, and pipeline unless a separate justified decision changes them.
