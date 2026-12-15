@@ -4,7 +4,18 @@ Use this view to explain one user journey or a single deployment boundary. Ident
 
 ## Start with one source
 
-Open the existing project model in `docs/diagrams/architecture.json` if present. A Project Scaffolder plan also works as input. Keep the complete consultation private. For a new view, use the [generic example](../../templates/architecture.json) as a shape reference and replace the sample topology. Include only services the project uses. Keep a stable component ID and a short role for each icon. Map the actual task IDs when useful.
+Start with the actual project architecture and implementation evidence. For a fresh project, leave the diagrams directory empty until there is a design to show. Never seed it with another project's layout, services, vocabulary or assumptions. Identify the user journey, propose only relevant boundaries and confirm consequential choices before drawing.
+
+Read the project's existing `docs/diagrams/architecture.json` when present. A Project Scaffolder plan also works as input. Keep the complete consultation private. If a model is needed, create it from the agreed design with the following fields.
+
+| Field | Content |
+| --- | --- |
+| `name` | Project or view title, up to 90 characters |
+| `diagram.nodes[]` | Stable `id`, catalog `icon`, one-based `col` and `row`, short `role` and optional project `taskIds` |
+| `diagram.groups[]` | `kind`, `label`, inclusive `left`, `right`, `top`, `bottom`. Kinds are cloud, account, region, zone, vpc, private, public or tier |
+| `diagram.links[]` | `from` and `to` node IDs, action `label`, and `kind` chosen from request, trust, logs or event |
+
+Keep node IDs between 1 and 31 characters, starting with a letter. Use letters, digits, underscores and hyphens. Use roles up to 32 characters, group labels up to 26 and link labels up to 24. Omit unused groups and links. Use distinct grid positions from 1 to 12. Inspect every layer for assumptions that belong to a different project.
 
 Use the [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) archive and compare the [AWS reference diagrams](https://docs.aws.amazon.com/reference-architecture-diagrams/) for the relevant services. Confirm material service behavior in current AWS documentation. The spacing and line conventions here match Project Scaffolder. They are project choices. The example is illustrative.
 
@@ -20,7 +31,7 @@ Use the [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) arc
 
 The diagram command uses the project's Python interpreter and Node.js 18 or newer with no packages. It runs only when invoked. It needs the [reviewed July 2026 ZIP](https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip) outside Git. Check AWS for a newer pack before new work. An update requires reviewing the archive digest, aliases and rendering together. Never bypass the digest check. No AWS credentials, hosted diagram service or network access are needed by the renderer.
 
-From a new application root, set `AWS_ICONS_ZIP` to the local file. Use the existing project model, or point the second command at `.aws-workflow/templates/architecture.json` for the example.
+From the application root, set `AWS_ICONS_ZIP` to the local file. Use the project model with the catalog IDs shown by the first command.
 
 ```sh
 python3 .aws-workflow/scripts/architecture.py --icons "$AWS_ICONS_ZIP" --list

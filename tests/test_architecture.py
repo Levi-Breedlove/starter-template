@@ -1,5 +1,4 @@
 """Offline checks for the portable rendering contract. No AWS access."""
-import json
 import os
 from pathlib import Path
 import shutil
@@ -16,18 +15,24 @@ import bootstrap
 
 class DiagramTests(unittest.TestCase):
     def setUp(self):
-        self.model = json.loads((ROOT / 'templates/architecture.json').read_bytes())
+        # A minimal in-memory test graph only. No topology is packaged.
+        self.model = dict(name='Test', diagram=dict(
+            nodes=[dict(id='one', icon='sqs', col=1, row=1, role='Test input'),
+                   dict(id='two', icon='lambda', col=2, row=1, role='Test consumer')],
+            groups=[dict(kind='region', label='Region', left=1, right=2, top=1, bottom=1)],
+            links=[dict(kind='event', label='Batch', **{'from': 'one', 'to': 'two'})]))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
 
-    def test_planned_install_includes_cli_and_same_example(self):
+    def test_install_includes_renderer_without_default_topology(self):
         writes = bootstrap.build_plan(ROOT, self.base, 'greenfield', visible_records=True).writes
         names = {w.relative: w.content for w in writes}
-        for path in ('scripts/architecture.py', 'scripts/architecture.mjs', 'templates/architecture.json',
+        for path in ('scripts/architecture.py', 'scripts/architecture.mjs',
                      'docs/reference/architecture-diagrams.md'):
             self.assertIn('.aws-workflow/' + path, names)
-        self.assertEqual(json.loads(names['.aws-workflow/templates/architecture.json']), self.model)
+        self.assertNotIn('.aws-workflow/templates/architecture.json', names)
+        self.assertFalse(any(p.endswith(('.svg', '.drawio')) for p in names))
         self.assertNotIn('docs/diagrams/architecture.json', names)
 
     def test_unreviewed_artwork_fails_closed(self):
@@ -54,7 +59,7 @@ class DiagramTests(unittest.TestCase):
             for key, attr in (('from', 'source'), ('to', 'target')):
                 self.assertEqual('node-' + item[key], edge.get(attr))
                 self.assertIn(edge.get(attr), ids)
-        self.model['diagram']['nodes'][1]['id'] = 'people'
+        self.model['diagram']['nodes'][1]['id'] = 'one'
         with self.assertRaisesRegex(ValueError, 'unique short'):
             architecture.render(self.model, icons)
 
@@ -65,7 +70,7 @@ class DiagramTests(unittest.TestCase):
         icons = architecture.load_art(archive, self.model)
         content = architecture.render(self.model, icons)
         svg = ET.fromstring(content['architecture.svg'])
-        self.assertEqual(len(svg.findall('.//{*}image')), 10)
+        self.assertEqual(len(svg.findall('.//{*}image')), 3)
         self.assertEqual({i.get('width') for i in svg.findall('.//{*}image')}, {'32', '48'})
         self.assertTrue(all(i.get('{http://www.w3.org/1999/xlink}href', '').startswith('data:image/svg+xml;base64,')
                             for i in svg.findall('.//{*}image')))
