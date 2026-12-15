@@ -4,6 +4,8 @@
 
 **Accepted plan.** The owner approved this roadmap and its execution sequence for the next bounded maintenance specification. The released application starter is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2). Existing applications select their own changes. Implementation, promotion and adoption are separate decisions. At activation, use the existing [specification workflow](reference/specification-operations.md). Its task ledger owns completion.
 
+**December 13 branch scope.** The owner brought the [first delivery change](../specs/0006-story-delivery/requirements.md) forward for isolated development and local checks. This supersedes the sequencing of that item only. Existing applications and release controls stay in place. The estimates below are the original planning assumptions.
+
 ### Order and effort
 
 | Trigger | Work and owner | Estimated focused effort |
@@ -11,7 +13,7 @@
 | Alignment planning, complete | The owner accepted the cross-project assessment and execution sequence. Resume from the appropriate project’s existing handoff. | Planning closed |
 | Next ordinary checkpoint in an active application | The existing engineer uses the current handoff, selected task and cited evidence. Update the next action, its pass condition, relevant waits and the latest receipt. Keep the dated narrative in the evidence record. Finish the current engineering obligations first. | 1–2 hours once, within ordinary delivery |
 | After qualification and before portfolio publication | The existing engineer and usual reviewer classify one high-traffic document and one checkpoint family using the application's existing documentation map. Publish a bounded, reversible change only for candidates with verified references and recovery. | 4–8 hours for the first bounded set |
-| After Appointments finishes | The template maintainer starts with story-oriented task generation. Deliver the smallest coherent change that materially improves time to a verified user outcome. Defer later items when the timebox is spent. | 4–6 hours for the first slice and affected checks. Allow a separate provisional 2–4 active hours for clean Linux release verification. |
+| Isolated branch authorized December 13 | The template maintainer starts with story-oriented task generation. Deliver the smallest coherent change that materially improves time to a verified user outcome. Defer later items when the timebox is spent. | 4–6 hours for the first slice and affected checks. Allow a separate provisional 2–4 active hours for clean Linux release verification. |
 | A parked consumer is due to resume | The consumer engineer compares any reviewed release with its own contracts and records adopt, adapt or defer in its existing handoff. Continue eligible work if improvements are optional or unreleased. Keep approved design and task IDs. | 0.5–1 hour for assessment |
 
 These estimates cover active work. Release decisions, access waits and application deployment time are separate. Finish the first bounded set before considering another.

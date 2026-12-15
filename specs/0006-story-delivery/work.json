@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "id": "0006-story-delivery",
+  "title": "Consult once and resume verified user outcomes",
+  "mode": "brownfield",
+  "route": "quick",
+  "phase": "complete",
+  "artifacts": {
+    "requirements": "requirements.md",
+    "design": "design.md",
+    "tasks": "tasks.md"
+  },
+  "context_files": [
+    "project/brief.md",
+    "delivery/current-handoff.md",
+    "project/adoption-report.md",
+    "delivery/environment-capabilities.md"
+  ],
+  "facts": [
+    {
+      "id": "F-001",
+      "kind": "supplied",
+      "statement": "Retain one guided consultation, prioritize verified user outcomes and distinguish active delivery effort from elapsed waits. Preserve review, task, deployment and cost authority.",
+      "source": "User-provided initialization (--idea)."
+    }
+  ],
+  "questions": [],
+  "reviews": [
+    {
+      "id": "REV-001",
+      "artifact": "tasks",
+      "outcome": "accepted",
+      "decision_ref": "evidence/0006-story-delivery/review.md",
+      "reviewer": "Codex, delegated technical plan review",
+      "authority": "delegated",
+      "recorded_at": "2026-12-13T08:18:34.387633+00:00",
+      "snapshot_policy": "canonical-plan-v1",
+      "hashes": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041",
+        "specs/0006-story-delivery/tasks.md": "2b23192fda2bfcf0f1981619b3e1e5567fd21ce4c77f8ac3325ce1377341bce7"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-001",
+      "check": "CHK-001",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/verification.md",
+      "method": "Exhaustive four-task replay, blocked and interrupted selection, inspected compact packets",
+      "environment": "Isolated Linux x86_64, Python 3.12.16, local offline checks",
+      "candidate": "1828b21b5b0340cb35044b47c6321a1b7d7c1a69",
+      "observed_at": "2026-12-13T08:37:08.531272+00:00",
+      "recorded_at": "2026-12-13T08:37:08.540823+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/verification.md": "474ed9208300c5e760dc3f00c56826cebf0b3e792bf5a3ab8e90d8790bdde2df",
+        "evaluations/README.md": "8e8b65121ec9158801639d4889070bb33ecb7c30207e1e6939a9ce419613ca05",
+        "evaluations/compare_delivery.py": "1d957d8779b66ab890ab53438ff6d5f5da58823b567d6a71ad6c246cc93d8374",
+        "templates/tasks.md": "fbc76ed3f5d061d6321650eefa49fa6ee789bac2baf0db912dd13e626b17e66d",
+        "tests/test_story_delivery.py": "d6e08dc8c01caa7176bac149bd7a55f4b0cecafc6ad9fa0f97394e14f867b001",
+        "workflow_engine/context.py": "4d530cedc4cb5104a7fe6392dd10deba2f0d7edd806965bc74324af185babb06",
+        "workflow_engine/delivery.py": "40aa9be517ce1623d4599dd23b724913dbb803f12ffd96688e7c5db1b20103a1",
+        "workflow_engine/engine.py": "68f9442c2a2c0d12d345815f1718d01b50e4ab5ebe89d472955601f434804e46",
+        "workflows/feature.md": "0e30ae8e543b750592b788d4d49e7ab4401b09bb95dc1099630e24ec7fcfbcb6"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "13de7727c72c0b7e767a1e2eedad71a191b42c63536d8357d530a87a0e66ffcf"
+    },
+    {
+      "id": "EV-002",
+      "check": "CHK-002",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/verification.md",
+      "method": "Question recovery and remaining effort assertions plus a packaged local booking correction and stale review",
+      "environment": "Isolated Linux x86_64, Python 3.12.16, local offline checks",
+      "candidate": "1828b21b5b0340cb35044b47c6321a1b7d7c1a69",
+      "observed_at": "2026-12-13T08:37:08.569522+00:00",
+      "recorded_at": "2026-12-13T08:37:08.579189+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/verification.md": "474ed9208300c5e760dc3f00c56826cebf0b3e792bf5a3ab8e90d8790bdde2df",
+        "AGENTS.md": "abc2aa471813af1522bda5841095e7056a9281d07635823a001e3ceb1967f132",
+        "docs/reference/efficient-operation.md": "a2ac11b205366b679958882ee2f4a7f7acab4bad3ecd598b83c727d4361cba6c",
+        "guide/00-quickstart.md": "a91981ee70932cabff331dbc30f14426fa246b6aca73d70c401be40f7088661c",
+        "guide/03-first-feature.md": "c491a79f6af2a9f7215c34362c62a5e1a3f97b7c41d54551f6f9714d85f3d0ef",
+        "guide/06-consultation-interview.md": "c2d4ef99adc99404d8862db885d037d4bc7013357c3bb7ba4f9feaf634f4ade3",
+        "scripts/workflow.py": "ae05302ec05f02227b9fdc04215662cd59d93086cee0261981ab246c183d390a",
+        "templates/handoff.md": "cbb05b2b17ee6852522273ef7bdca4952d79864e61083e8e0ab93e6b5381221c",
+        "tests/test_distribution.py": "fa1d34a271c5425e1a4960a1fa0d6c53425b18def41b0a082e4a7e61c6a5b9af",
+        "tests/test_story_delivery.py": "d6e08dc8c01caa7176bac149bd7a55f4b0cecafc6ad9fa0f97394e14f867b001",
+        "workflow_engine/delivery.py": "40aa9be517ce1623d4599dd23b724913dbb803f12ffd96688e7c5db1b20103a1",
+        "workflow_engine/engine.py": "68f9442c2a2c0d12d345815f1718d01b50e4ab5ebe89d472955601f434804e46",
+        "workflows/consult.md": "9b36828d6cfea75da53b10bfb64176d1bd77685c2e54263c6339469ce790c56f"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "027a1583b9c89f7b88756d7c84725c8111b87d3177127b873e92cdb6bfae13bf"
+    },
+    {
+      "id": "EV-003",
+      "check": "CHK-003",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/verification.md",
+      "method": "Full offline suite, Git tree comparison, clean adoption, repeated upgrade and local conflict checks",
+      "environment": "Isolated Linux x86_64, Python 3.12.16, local offline checks",
+      "candidate": "1828b21b5b0340cb35044b47c6321a1b7d7c1a69",
+      "observed_at": "2026-12-13T08:37:08.613362+00:00",
+      "recorded_at": "2026-12-13T08:37:08.627684+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/verification.md": "474ed9208300c5e760dc3f00c56826cebf0b3e792bf5a3ab8e90d8790bdde2df",
+        "AGENTS.md": "abc2aa471813af1522bda5841095e7056a9281d07635823a001e3ceb1967f132",
+        "distribution/README.md.in": "46dee254763a7ff17ee971eee993695d33f9a80c3dc93418198b1f36bf993f1d",
+        "docs/distribution.md": "b8ce8c06780b25d04110153d0f61662d0f7c5f27b788e494568c7e5de0d093ab",
+        "docs/reference/efficient-operation.md": "a2ac11b205366b679958882ee2f4a7f7acab4bad3ecd598b83c727d4361cba6c",
+        "guide/00-quickstart.md": "a91981ee70932cabff331dbc30f14426fa246b6aca73d70c401be40f7088661c",
+        "guide/03-first-feature.md": "c491a79f6af2a9f7215c34362c62a5e1a3f97b7c41d54551f6f9714d85f3d0ef",
+        "guide/06-consultation-interview.md": "c2d4ef99adc99404d8862db885d037d4bc7013357c3bb7ba4f9feaf634f4ade3",
+        "scripts/bootstrap.py": "442e6e2216f48b2fdd9d1141b731b29dca844b2868ff31b87202b03612aed6fc",
+        "scripts/check_repository.py": "a8e21077f6fe216dd4d261fefcb37d9078d63b0f15e2225c2c8b32049dba2da7",
+        "scripts/package_template.py": "a202794d5dd314c8238df8b20132a166744decbef1b03575c1506d2b58ab2f84",
+        "scripts/workflow.py": "ae05302ec05f02227b9fdc04215662cd59d93086cee0261981ab246c183d390a",
+        "templates/handoff.md": "cbb05b2b17ee6852522273ef7bdca4952d79864e61083e8e0ab93e6b5381221c",
+        "templates/tasks.md": "fbc76ed3f5d061d6321650eefa49fa6ee789bac2baf0db912dd13e626b17e66d",
+        "tests/test_bootstrap.py": "66caae5808e63dd08f240d7856c95a0af60b890acc2ab82e4d1c20038d1320c0",
+        "tests/test_distribution.py": "fa1d34a271c5425e1a4960a1fa0d6c53425b18def41b0a082e4a7e61c6a5b9af",
+        "tests/test_story_delivery.py": "d6e08dc8c01caa7176bac149bd7a55f4b0cecafc6ad9fa0f97394e14f867b001",
+        "workflow_engine/context.py": "4d530cedc4cb5104a7fe6392dd10deba2f0d7edd806965bc74324af185babb06",
+        "workflow_engine/delivery.py": "40aa9be517ce1623d4599dd23b724913dbb803f12ffd96688e7c5db1b20103a1",
+        "workflow_engine/doctor.py": "944e4543e278e8a4cf71ec0ba677ca8418759305086eaba2749f747203b37bd5",
+        "workflow_engine/engine.py": "68f9442c2a2c0d12d345815f1718d01b50e4ab5ebe89d472955601f434804e46",
+        "workflows/consult.md": "9b36828d6cfea75da53b10bfb64176d1bd77685c2e54263c6339469ce790c56f",
+        "workflows/feature.md": "0e30ae8e543b750592b788d4d49e7ab4401b09bb95dc1099630e24ec7fcfbcb6"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "919a06f9ba07da965afe68cf71eccedec3b3a6747e2a194ae876d4ec7d1ff132"
+    },
+    {
+      "id": "EV-004",
+      "check": "CHK-001",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/qualification.md",
+      "method": "Replayed all 24 task orderings with eligible and held selection, then tested compact navigation and dependencies.",
+      "environment": "Ubuntu 24.04 GitHub-hosted runner, Python 3.12.3 and Node.js 22.23.5, job 152435202653",
+      "candidate": "ce4a701de16ac995d868fc6d45e21388c31cc0ff",
+      "observed_at": "2026-12-15T10:01:28.115096+00:00",
+      "recorded_at": "2026-12-15T10:04:46.537400+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/qualification.md": "9bffab68d6e260faf1b40bec1a6ea9374adc9e1f55d6087b0810c320f8977e1c",
+        "evaluations/README.md": "8e8b65121ec9158801639d4889070bb33ecb7c30207e1e6939a9ce419613ca05",
+        "evaluations/compare_delivery.py": "1d957d8779b66ab890ab53438ff6d5f5da58823b567d6a71ad6c246cc93d8374",
+        "templates/tasks.md": "fbc76ed3f5d061d6321650eefa49fa6ee789bac2baf0db912dd13e626b17e66d",
+        "tests/test_story_delivery.py": "fc110248e53b6da6c0c62a5ccc8aa90721cdca8bd7b061dee77f0227072319ba",
+        "workflow_engine/context.py": "4d530cedc4cb5104a7fe6392dd10deba2f0d7edd806965bc74324af185babb06",
+        "workflow_engine/delivery.py": "e572bd9c85bb2d2894f853177e0f3fbf800a1940cff6a4f2131f88515eea941d",
+        "workflow_engine/engine.py": "d800849828255b209f8b0b9ac1d716fd8d76ebb539b925ac6b27f15dea91d2d3",
+        "workflows/feature.md": "c2179da937166ae3d8963145ef6abca06bbd9b54b54982dfd232ff542a386013"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "13de7727c72c0b7e767a1e2eedad71a191b42c63536d8357d530a87a0e66ffcf"
+    },
+    {
+      "id": "EV-005",
+      "check": "CHK-002",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/qualification.md",
+      "method": "Checked consultation limits, reused answers, remaining work and the packaged booking correction with stale evidence.",
+      "environment": "Ubuntu 24.04 GitHub-hosted runner, Python 3.12.3 and Node.js 22.23.5, job 152435202653",
+      "candidate": "ce4a701de16ac995d868fc6d45e21388c31cc0ff",
+      "observed_at": "2026-12-15T10:01:28.115096+00:00",
+      "recorded_at": "2026-12-15T10:05:06.237285+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/qualification.md": "9bffab68d6e260faf1b40bec1a6ea9374adc9e1f55d6087b0810c320f8977e1c",
+        "AGENTS.md": "abc2aa471813af1522bda5841095e7056a9281d07635823a001e3ceb1967f132",
+        "docs/reference/efficient-operation.md": "a2ac11b205366b679958882ee2f4a7f7acab4bad3ecd598b83c727d4361cba6c",
+        "guide/00-quickstart.md": "a91981ee70932cabff331dbc30f14426fa246b6aca73d70c401be40f7088661c",
+        "guide/03-first-feature.md": "c491a79f6af2a9f7215c34362c62a5e1a3f97b7c41d54551f6f9714d85f3d0ef",
+        "guide/06-consultation-interview.md": "c2d4ef99adc99404d8862db885d037d4bc7013357c3bb7ba4f9feaf634f4ade3",
+        "scripts/workflow.py": "ae05302ec05f02227b9fdc04215662cd59d93086cee0261981ab246c183d390a",
+        "templates/handoff.md": "cbb05b2b17ee6852522273ef7bdca4952d79864e61083e8e0ab93e6b5381221c",
+        "tests/test_distribution.py": "fa1d34a271c5425e1a4960a1fa0d6c53425b18def41b0a082e4a7e61c6a5b9af",
+        "tests/test_story_delivery.py": "fc110248e53b6da6c0c62a5ccc8aa90721cdca8bd7b061dee77f0227072319ba",
+        "workflow_engine/delivery.py": "e572bd9c85bb2d2894f853177e0f3fbf800a1940cff6a4f2131f88515eea941d",
+        "workflow_engine/engine.py": "d800849828255b209f8b0b9ac1d716fd8d76ebb539b925ac6b27f15dea91d2d3",
+        "workflows/consult.md": "9b36828d6cfea75da53b10bfb64176d1bd77685c2e54263c6339469ce790c56f"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "027a1583b9c89f7b88756d7c84725c8111b87d3177127b873e92cdb6bfae13bf"
+    },
+    {
+      "id": "EV-006",
+      "check": "CHK-003",
+      "result": "pass",
+      "record": "evidence/0006-story-delivery/qualification.md",
+      "method": "Ran 230 regression tests, two clean builds, copied tree, brownfield and v1.0.2 upgrade, conflict and repeat adoption.",
+      "environment": "Ubuntu 24.04 GitHub-hosted runner, Python 3.12.3 and Node.js 22.23.5, job 152435202653",
+      "candidate": "ce4a701de16ac995d868fc6d45e21388c31cc0ff",
+      "observed_at": "2026-12-15T10:01:28.115096+00:00",
+      "recorded_at": "2026-12-15T10:05:08.161332+00:00",
+      "inputs": {
+        "evidence/0006-story-delivery/qualification.md": "9bffab68d6e260faf1b40bec1a6ea9374adc9e1f55d6087b0810c320f8977e1c",
+        "AGENTS.md": "abc2aa471813af1522bda5841095e7056a9281d07635823a001e3ceb1967f132",
+        "distribution/README.md.in": "46dee254763a7ff17ee971eee993695d33f9a80c3dc93418198b1f36bf993f1d",
+        "docs/distribution.md": "eff1aba369aa3e5b1fd24d33f9ddd1883e9b6c6578b8f05e442a2d3b40b2a117",
+        "docs/reference/efficient-operation.md": "a2ac11b205366b679958882ee2f4a7f7acab4bad3ecd598b83c727d4361cba6c",
+        "guide/00-quickstart.md": "a91981ee70932cabff331dbc30f14426fa246b6aca73d70c401be40f7088661c",
+        "guide/03-first-feature.md": "c491a79f6af2a9f7215c34362c62a5e1a3f97b7c41d54551f6f9714d85f3d0ef",
+        "guide/06-consultation-interview.md": "c2d4ef99adc99404d8862db885d037d4bc7013357c3bb7ba4f9feaf634f4ade3",
+        "scripts/bootstrap.py": "5fd7ea016ad4a5029230b04176b996d1fd0ba0a98b776f1376881e55214e2f27",
+        "scripts/check_repository.py": "a8e21077f6fe216dd4d261fefcb37d9078d63b0f15e2225c2c8b32049dba2da7",
+        "scripts/package_template.py": "a202794d5dd314c8238df8b20132a166744decbef1b03575c1506d2b58ab2f84",
+        "scripts/workflow.py": "ae05302ec05f02227b9fdc04215662cd59d93086cee0261981ab246c183d390a",
+        "templates/handoff.md": "cbb05b2b17ee6852522273ef7bdca4952d79864e61083e8e0ab93e6b5381221c",
+        "templates/tasks.md": "fbc76ed3f5d061d6321650eefa49fa6ee789bac2baf0db912dd13e626b17e66d",
+        "tests/test_bootstrap.py": "3183a6cc6612aa933430577b36aae58a9ee7f72a57a2bba2e02541c0fcaa238d",
+        "tests/test_distribution.py": "fa1d34a271c5425e1a4960a1fa0d6c53425b18def41b0a082e4a7e61c6a5b9af",
+        "tests/test_story_delivery.py": "fc110248e53b6da6c0c62a5ccc8aa90721cdca8bd7b061dee77f0227072319ba",
+        "workflow_engine/context.py": "4d530cedc4cb5104a7fe6392dd10deba2f0d7edd806965bc74324af185babb06",
+        "workflow_engine/delivery.py": "e572bd9c85bb2d2894f853177e0f3fbf800a1940cff6a4f2131f88515eea941d",
+        "workflow_engine/doctor.py": "0737c6e988e50118bad707b153d488ffcdf7c3babc33478935e8d93b951c609f",
+        "workflow_engine/engine.py": "d800849828255b209f8b0b9ac1d716fd8d76ebb539b925ac6b27f15dea91d2d3",
+        "workflows/consult.md": "9b36828d6cfea75da53b10bfb64176d1bd77685c2e54263c6339469ce790c56f",
+        "workflows/feature.md": "c2179da937166ae3d8963145ef6abca06bbd9b54b54982dfd232ff542a386013",
+        "docs/reference/architecture-diagrams.md": "7c5b409f0c0ff95687081a2d1ab7ba19d126828163f6e31f1841322b4a10f01e",
+        "scripts/architecture.py": "3860176097025642c5458f90434d5f1f8a6dfebea8b49021d578840748ff14da",
+        "scripts/architecture.mjs": "68d1303f0ab554f74872418c2bcede5bae8792734c61555e0841549865ae8e4c",
+        "tests/test_architecture.py": "be89efe4e99912e603640e0109afc1fa60103eb8a4d8ab8176525ab65d0f4dcf",
+        "tests/test_doctor.py": "02af58bf280be7a432db79c48ded6e96d10fd8ba3eae09c3ad68c5d07bdb5eda",
+        "tests/test_integration.py": "580159ae254adf2f6b8b157e416c670089aac75c77a39dd0ad8790b4d91fe635",
+        "CHANGELOG.md": "7a0b2f7386fbf8a3e714966baad4501ebb7969f677a980a66113e240c7edb978",
+        "templates/design.md": "bde321ce3e904cfc3c8ef130ee0603093349b07bbe4fd0b70fcc4c03cb0600c8"
+      },
+      "artifacts": {
+        "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee",
+        "specs/0006-story-delivery/design.md": "4e0900f80d62376db5fe8d97c674d162a9ee18e1f1689a5e07d4c0312990e041"
+      },
+      "check_signature": "919a06f9ba07da965afe68cf71eccedec3b3a6747e2a194ae876d4ec7d1ff132"
+    }
+  ],
+  "spec_format": "ears",
+  "specification_policy": {
+    "analysis": "required",
+    "properties": "required"
+  },
+  "reconciliations": [
+    {
+      "id": "SYNC-0001",
+      "observed_at": "2026-12-15T09:43:06.412984+00:00",
+      "reason": "The Site handoff integration changes the installed renderer, feature guidance, task inspection and tests. Keep December 13 evidence for its own revision and reverify on this branch before release.",
+      "preview_fingerprint": "1abf8289366c1ab32c6607d3b4921e9a514172c1e8d352768614b638f7da5dd3",
+      "from_phase": "complete",
+      "to_phase": "implementation",
+      "changed_paths": [
+        "scripts/bootstrap.py",
+        "tests/test_story_delivery.py",
+        "workflow_engine/delivery.py",
+        "workflow_engine/engine.py",
+        "workflows/feature.md"
+      ],
+      "reopened_tasks": [
+        "T-001",
+        "T-002",
+        "T-003"
+      ]
+    }
+  ]
+}

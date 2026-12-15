@@ -12,6 +12,8 @@ Record four separate observations: available in the client, installed identity/v
 
 ## Derive the design from the requirements
 
+Follow the [architecture diagram guide](architecture-diagrams.md) for a project view. Reuse the existing diagram source and preserve editable exports.
+
 Consult on user behavior, data, constraints and service levels before recommending services. A small asynchronous workload may suggest serverless components; a latency, runtime, portability or ownership constraint may lead elsewhere. Keep alternatives proportionate. Explain why the recommendation meets the requirements, its main cost and operational tradeoffs, and which assumption would change it.
 
 A useful design covers the user journey, trust boundaries, data flow, failure paths, deployment ownership, observability, recovery and cost drivers. The template chooses no application language, IaC framework, account layout, region or budget by default. Preserve an existing project's accepted stack unless a concrete requirement justifies a reviewed change.

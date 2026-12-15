@@ -158,7 +158,8 @@ def build_context_packet(report: dict, max_chars: int = STARTUP_MAX_CHARS) -> di
     opened, blockers = _questions(report)
     tasks = _records(report, "tasks")
     eligible = _strings(report.get("eligible_tasks"))
-    selected_ids = eligible[:3]
+    suggestions = _strings(report.get("delivery", {}).get("suggestions"))
+    selected_ids = list(dict.fromkeys([key for key in suggestions if key in eligible] + eligible))[:3]
     selected = [task for task_id in selected_ids for task in tasks if task.get("id") == task_id]
     sources = []
     artifacts = report.get("artifacts", {})
@@ -202,12 +203,23 @@ def build_context_packet(report: dict, max_chars: int = STARTUP_MAX_CHARS) -> di
                 "why": _short(question.get("why"), 140), "blocks": _strings(question.get("blocks"))}
         if budget.append("blocking_questions", item):
             packet["omitted"]["blocking_questions"] -= 1
+    displayed = []
     for task in selected:
         item = {"id": _short(task.get("id"), 32), "title": _short(task.get("title"), 140),
                 "dependencies": _strings(task.get("dependencies")), "requirements": _strings(task.get("requirements")),
                 "design": _strings(task.get("design")), "checks": _strings(task.get("checks"))}
         if budget.append("tasks", item):
             packet["omitted"]["tasks"] -= 1
+            displayed.append(task)
+        else:
+            break
+    # Preserve the references of all suggestions before adding optional prose.
+    for item, task in zip(packet["tasks"], displayed):
+        for key in ("acceptance", "rejection", "story"):
+            if task.get(key):
+                item[key] = _short(task[key], 160)
+                if len(render_context_packet(packet)) > max_chars:
+                    item.pop(key)
     for source in sources:
         if budget.append("sources", source):
             packet["omitted"]["sources"] -= 1

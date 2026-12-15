@@ -74,6 +74,14 @@ class DoctorTests(unittest.TestCase):
         self.assertEqual(next(c for c in report["checks"] if c["id"] == "native-hooks")["status"], "not-tested")
         self.assertEqual(snapshot(self.root), before)
 
+    def test_renderer_source_is_checked_without_running_node_or_downloading_artwork(self):
+        self.adopted()
+        name = ".aws-workflow/scripts/architecture.mjs"
+        write(self.root, name, "// local changes\n")
+        report = self.inspect()
+        self.assertFalse(report["session_ready"])
+        self.assertEqual(next(c for c in report["checks"] if c["id"] == "package")["changed_files"], [name])
+
     def test_adopted_records_and_runtime_hashes_are_checked(self):
         paths = self.adopted()
         (self.root / ".aws-workflow/guide/08-aws-emulator.md").unlink()

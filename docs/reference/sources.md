@@ -2,8 +2,14 @@
 
 AWS toolkit and emulator entries reviewed on 2026-11-24. Earlier reference review on 2026-11-22. These sources support product integration and AWS operation boundaries. Repository workflow choices are the project's own design. Current files contain no third-party workflow comparison or copied prompt collection.
 
+The GitHub, feature planning, architecture diagram and decision record references below were checked on 2026-12-15.
+
 | Topic | Primary source | Use |
 | --- | --- | --- |
+| New repository handoff | [GitHub template creation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) | Each application starts independently. A complete Site ZIP already includes the starter. |
+| Feature planning | [Feature specifications](https://kiro.dev/docs/specs/feature-specs/) | Use traceable requirements, a scoped design and a task plan. Use a sequence view when interactions need one. |
+| AWS service drawings | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) and [reference architectures](https://docs.aws.amazon.com/reference-architecture-diagrams/) | Select current artwork and relevant service patterns. Keep project layout decisions distinct from AWS requirements. |
+| Design rationale | [AWS decision record process](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html) | Retain the context and consequences of significant architecture choices. |
 | Codex project instructions | [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Project instruction discovery and scope. |
 | Codex native events | [Hooks](https://learn.chatgpt.com/docs/hooks) | Supported event/configuration shapes and client trust requirements. |
 | Codex delegation | [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) | Supported delegation; repository roles do not themselves register agents. |

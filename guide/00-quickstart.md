@@ -49,8 +49,8 @@ Use these optional conversational shortcuts directly in Codex:
 | Shortcut | Expected action |
 | --- | --- |
 | `start` | Run local setup inspection, read the mapped context, and begin a warm first consultation or continue the saved work. Infer greenfield or brownfield from adoption and evidence; ask only material unresolved questions. |
-| `resume` | Inspect the handoff, current work and changed inputs; reconcile as needed and continue the next eligible authorized action. If no work exists, continue the saved consultation or begin it. |
-| `status` | Read-only summary of the actual project state, phase, task/evidence progress, blockers and next action. Do not change files or start implementation. |
+| `resume` | Reuse saved decisions. Check changed inputs and resume the selected eligible story within scope. If held, explain why and continue independent authorized work. |
+| `status` | Read-only summary of verified progress, the next outcome and its pass condition, unresolved decisions and waits. Do not change files or start implementation. |
 | `feature` | Inspect existing context, establish the desired new behavior, and choose the appropriate specification route. Preserve existing work and accepted architecture. |
 | `bugfix` | Establish observed faulty behavior, expected behavior and what must remain unchanged; use the bugfix procedure and its verification obligations. |
 | `review` | Inspect the actual selected specification or implementation candidate against its requirements, risks and evidence; report findings without manufacturing acceptance. |
@@ -78,6 +78,8 @@ You provide business intent and material choices; Codex investigates the technic
 implications. [Consultation guide](06-consultation-interview.md)
 
 ## Follow the work as the artifacts develop
+
+Say `status` for a read-only summary. After selecting structured work, use `python3 scripts/workflow.py status --brief` for a direct view. See [how selection works](../docs/reference/efficient-operation.md#select-the-next-outcome). The developer can ask for more detail at any point.
 
 | Stage | Codex's next useful action | Durable result |
 | --- | --- | --- |

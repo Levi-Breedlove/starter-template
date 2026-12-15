@@ -32,6 +32,8 @@ def parser():
     for name in ("context", "status", "validate", "review", "advance", "evidence"):
         command = commands.add_parser(name)
         command.add_argument("work_id", nargs="?", help="Work ID; omitted selects .codex/workflow.json active_work.")
+        if name == "status":
+            command.add_argument("--brief", action="store_true", help="Show the selected eligible story and remaining effort.")
         if name == "context":
             command.add_argument("--compact", action="store_true", help="Emit bounded actionable context; full inspection remains available without this flag.")
         if name == "review":
@@ -178,7 +180,10 @@ def main(argv=None):
             report = record_evidence(args.root, args.work_id, args.check, args.receipt, args.result, args.method, args.environment, args.candidate, args.observed_at, args.inputs)
         else:
             report = inspect_work(args.root, args.work_id)
-        if args.command == "context" and args.compact:
+        if args.command == "status" and args.brief and not args.json:
+            from workflow_engine.delivery import brief
+            print(brief(report))
+        elif args.command == "context" and args.compact:
             # Both forms use the same strict-budget JSON packet. --json remains
             # accepted for callers that explicitly request machine output.
             print(render_context_packet(build_context_packet(report)))

@@ -1,6 +1,6 @@
 # GitHub template distribution
 
-The private repository has two audiences. Maintainers use `main` for source, regression tests, specifications and historical observations. Developers copy the `template` branch as a clean, initialized application. Generate that tree with the same bootstrap used for separate adoptions. GitHub copies the default branch's files into a single initial commit. Selecting **Include all branches** also copies the other branches. [GitHub template semantics](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+Maintainers use `main` for source, regression tests, specifications and historical observations. Developers copy the `template` branch as a clean, initialized application. Generate that tree with the same bootstrap used for separate adoptions. GitHub copies the default branch's files into a single initial commit. Selecting **Include all branches** also copies the other branches. [GitHub template semantics](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
 
 ## Build and inspect
 

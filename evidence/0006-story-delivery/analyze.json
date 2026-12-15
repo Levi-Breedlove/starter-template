@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "operation": "analyze",
+  "request_id": "4238f605d4cf930eaee0e1a3611d939bb6e7c1842d6ec4571e3ca6c92c4009c7",
+  "input_hashes": {
+    "specs/0006-story-delivery/requirements.md": "2819702a1f5ca6176906cd4288a2973d23833d3d92e03073fcf32a1ef3e994ee"
+  },
+  "context_fingerprint": "8549fc148d768501c8dfe33fc13ca40fd470d0b664702dbc842626f723c2ffc4",
+  "reviewer": "Codex, implementing engineer",
+  "observed_at": "2026-12-13T08:18:33.991649+00:00",
+  "review_ref": "evidence/0006-story-delivery/review.md",
+  "summary": "Prioritize only eligible tasks. Keep unknown effort and external proof explicit. Preserve the legacy path.",
+  "findings": [
+    {
+      "id": "ANA-001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "severity": "info",
+      "category": "constraint",
+      "statement": "A preferred task can be ineligible.",
+      "state": "resolved",
+      "resolution": "Rank the existing eligible set only.",
+      "source": "evidence/0006-story-delivery/review.md"
+    },
+    {
+      "id": "ANA-002",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "severity": "info",
+      "category": "constraint",
+      "statement": "Partial estimates can hide unpriced tasks.",
+      "state": "resolved",
+      "resolution": "Show incomplete coverage and do not invent a total.",
+      "source": "evidence/0006-story-delivery/review.md"
+    }
+  ]
+}

@@ -40,3 +40,9 @@ The compact-context interface publishes a bounded startup summary and prompt ref
 Actual hook trust/loading, public official-toolkit availability and authorized cloud delivery retain separate checks. An AWS trial must observe the chosen candidate, target, service behavior and applicable recovery within its actual scope. This protocol does not authorize paid/model runs, native-client activation, account access, deployment or background evaluation; those actions use their own explicit task authority and limits.
 
 For a native controller observation, identify the applied base, actual client, candidate diff and test receipts. Verify the original application stayed intact through review and record the actual apply result. A later project release needs its own evidence against its selected delivery environment.
+
+## Compare task selection offline
+
+From the maintenance checkout, run `python3 -B evaluations/compare_delivery.py --root /path/to/checkout` once per trusted source revision, using the same comparison script. The script creates temporary synthetic work only. It exercises every ordering of four ready tasks with the same saved selection, then repeats with that selection blocked. The original engine can read the fixture while ignoring the advisory selection.
+
+Compare first position, inclusion in the three suggestions and serialized character counts. Any ineligible suggestion fails the check. The fixture measures recovery of a saved selection. It cannot measure engineering hours, user preference or model behavior.

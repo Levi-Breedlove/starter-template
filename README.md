@@ -20,6 +20,6 @@ Choose an unused output path outside the maintenance checkout. Inspect the candi
 
 ## Release records
 
-The private `template` branch is the GitHub template default. Version tags identify verified application distributions. The v1.0.0 native and offline evidence stays on the maintenance branch. [v1.0.0 release readiness](evidence/0004-developer-workflow/release-readiness.md) · [Frozen native pilot](evidence/0004-developer-workflow/native-pilot-closeout.md)
+The `template` branch is the GitHub template default. Version tags identify verified application distributions. The v1.0.0 native and offline evidence stays on the maintenance branch. [v1.0.0 release readiness](evidence/0004-developer-workflow/release-readiness.md) · [Frozen native pilot](evidence/0004-developer-workflow/native-pilot-closeout.md)
 
-The v1.0.1 documentation candidate is tracked in the [repository documentation specification](specs/0005-repository-documentation/tasks.md). [Changelog](CHANGELOG.md) · [Current handoff](delivery/current-handoff.md) · [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)
+See the [story delivery specification](specs/0006-story-delivery/tasks.md) for the current work and the [diagram guide](docs/reference/architecture-diagrams.md) for project-specific architecture views. [Earlier documentation work](specs/0005-repository-documentation/tasks.md) · [Changelog](CHANGELOG.md) · [Current handoff](delivery/current-handoff.md) · [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md)

@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
+from .delivery import navigation, story_fields
+
 SCHEMA_VERSION = 1
 WORK_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,79}\Z")
 REF_ID = re.compile(r"\b(?:REQ|DEF|FIX|KEEP|DES|T|CHK)-[0-9]{3,}\b")
@@ -255,6 +257,10 @@ def _parse_tasks(content: str, issue, path: str) -> tuple[dict, dict]:
                           "checks": _ids(verification or "", ("CHK",)),
                           "blocked_reason": blocker, "signature": digest_value([title, stable]),
                           "completion_valid": False}
+        task = tasks[task_id]
+        if activity.casefold().rstrip(".") == "in progress":
+            task["in_progress"] = True
+        story_fields(block, task, issue, path)
     all_boxes = re.findall(r"^\s*-\s+\[[ xX]\]\s+(T-[^\s]+)\s+complete\.?\s*$", content, re.M)
     for box_id in set(all_boxes):
         if box_id not in tasks or all_boxes.count(box_id) != 1:
@@ -540,8 +546,12 @@ def _inspect(root: Path, work: Path, work_id: str, data: dict) -> dict:
             issue("warning", "stale-evidence", f"{result['id']} no longer identifies all current inputs, artifacts, and check definition.", result.get("record"))
 
     resolving = set()
+    # Cache only within this inspection. A new inspection rechecks every input.
+    resolved = {}
 
     def completion(task_id):
+        if task_id in resolved:
+            return resolved[task_id]
         task = tasks[task_id]
         if task_id in resolving:
             return False
@@ -550,8 +560,8 @@ def _inspect(root: Path, work: Path, work_id: str, data: dict) -> dict:
         result = result and all(check_id in evidence and evidence[check_id]["current"] and evidence[check_id]["result"] == "pass" for check_id in task["checks"])
         result = result and all(other in tasks and completion(other) for other in task["dependencies"])
         resolving.remove(task_id)
-        task["completion_valid"] = bool(result)
-        return bool(result)
+        task["completion_valid"] = resolved[task_id] = bool(result)
+        return resolved[task_id]
 
     for task_id, task in tasks.items():
         if task["checked"] and not completion(task_id):
@@ -615,6 +625,7 @@ def _inspect(root: Path, work: Path, work_id: str, data: dict) -> dict:
     no_errors = not any(item["severity"] == "error" for item in issues)
     current_blocked = any(phase in question.get("blocks", []) for question in next_questions if isinstance(question.get("blocks"), list))
     report["eligible_tasks"] = dependency_ready if phase in ("implementation", "verification") and no_errors and not current_blocked else []
+    report["delivery"] = navigation(report, data.get("delivery", {}))
     return report
 
 
