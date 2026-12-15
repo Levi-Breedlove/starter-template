@@ -4,7 +4,7 @@ const {model, icons: awsIcons} = JSON.parse(readFileSync(0, 'utf8'))
 const check = (ok, msg) => { if (!ok) throw Error(msg) }
 function clean(value, field, limit) {
   check(typeof value === 'string' && value.trim() && value.length <= limit &&
-        !/[\u0000-\u001f\u007f\ufffe\uffff]/.test(value), 'Check ' + field + ' (1–' + limit + ' characters).')
+        !/[\u0000-\u001f\u007f\ud800-\udfff\ufffe\uffff]/u.test(value), 'Check ' + field + ' (1-' + limit + ' characters).')
   return value.trim()
 }
 const frameStyles={
@@ -50,17 +50,19 @@ const iconCache = Object.fromEntries(nodeTypes.map(k => [iconKey(k), awsIcons[k]
 function drawLayout(plan){
  const d=plan.diagram
  const cols=Math.max(3,...d.nodes.map(n=>n.col),...d.groups.map(g=>g.right)),rows=Math.max(...d.nodes.map(n=>n.row),...d.groups.map(g=>g.bottom))
- const cell=d.nodes.length>12?300:260
  const inside=(g,h)=>g.left>=h.left&&g.right<=h.right&&g.top>=h.top&&g.bottom<=h.bottom
  const groups=d.groups.slice().sort((a,b)=>(b.right-b.left+b.bottom-b.top)-(a.right-a.left+a.bottom-a.top))
  const depth=groups.map((g,i)=>groups.slice(0,i).filter(h=>inside(g,h)).length)
  const max=Math.max(0,...depth)
+ // Leave room for the component when several boundaries share a column.
+ const extra=Math.max(0,max-1)*10
+ const cell=Math.max(d.nodes.length>12?300:260,260+2*extra)
  const step=180+Math.max(0,max-1)*40+(cell-260)
  const x=col=>cell*(col-.5),y=row=>170+max*40+step*(row-1)
- const width=cols*cell,height=y(rows)+170
+ const width=cols*cell,height=y(rows)+170+extra
  const frames=groups.map((g,i)=>{
   const space=12+depth[i]*10,top=y(g.top)-90-40*(max-depth[i])
-  return {...g,x:x(g.left)-cell/2+space,y:top,w:(g.right-g.left+1)*cell-space*2,h:y(g.bottom)+110-space-top}
+  return {...g,x:x(g.left)-cell/2+space,y:top,w:(g.right-g.left+1)*cell-space*2,h:y(g.bottom)+110+extra-space-top}
  })
  const diagramNodes=d.nodes.map(n=>{
   const name=awsIcons[n.icon].name
@@ -189,7 +191,7 @@ function architectureDrawing(plan){
   for(let i=1;i<words.length;i++)if(i!==1||!['Amazon','AWS'].includes(words[0]))options.push([words.slice(0,i).join(' '),words.slice(i).join(' ')])
   const pair=options.sort((a,b)=>Math.abs(a[0].length-a[1].length)-Math.abs(b[0].length-b[1].length))[0]
   if(pair&&pair.every(l=>l.length<=limit))return pair
-  return [s.slice(0,limit-1).replace(/\s+\S*$/,'')+'…']
+  return [Array.from(s).slice(0,limit-1).join('').replace(/\s+\S*$/,'')+'…']
  }
  const heading=lines(plan.name,Math.max(30,Math.floor((W-265)/16)))
  heading.forEach((s,i)=>textAt(s,20,heading.length===1?38:22+i*28,W-250,25,ink,'left',true))
@@ -209,7 +211,7 @@ function architectureDrawing(plan){
   svg.push(`<g id="${p.key}" role="img" aria-label="${xml(n.name+' · '+n.role)}"><title>${xml(n.name+' · '+n.role)}</title>`)
   putIcon(n.icon,n.x-n.size/2,n.y-n.size/2,n.size,p)
   name.forEach((s,i)=>textAt(s,n.x,n.y+40+i*18,220,16,ink,'center',false,p))
-  const short=sub.length+name.length>3?[n.role.slice(0,26)+'…']:sub
+  const short=sub.length+name.length>3?[Array.from(n.role).slice(0,26).join('')+'…']:sub
   short.forEach((s,i)=>textAt(s,n.x,n.y+42+(i+name.length)*18,220,14,muted,'center',false,p))
   svg.push('</g>')
  }
@@ -248,8 +250,10 @@ function architectureDrawing(plan){
 try {
   const name = clean(model.name, 'title', 90)
   const diagram = topology(model.diagram, (ids = []) => {
-    check(Array.isArray(ids) && ids.every(id => /^T-[0-9]{3,6}$/.test(id)), 'Use stable task IDs.')
-    return [...new Set(ids)]
+    check(Array.isArray(ids) && new Set(ids).size === ids.length &&
+          ids.every(id => typeof id === 'string' && /^T-[0-9]{3,6}$/.test(id) && Number(id.slice(2)) > 0),
+          'Use unique, stable task IDs.')
+    return ids
   })
   check(diagram, 'Missing diagram.')
   const {svg, drawio, warnings} = architectureDrawing({name, diagram})

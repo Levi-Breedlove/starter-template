@@ -146,12 +146,14 @@ def main():
     data = json.loads(args.model.read_bytes())
     model = dict(name=data['name'], diagram=data['diagram'])
     icons = load_art(args.icons, model)
-    files = render(model, icons)
+    result = render(model, icons)
+    files = {key: result[key].encode('utf8') for key in
+             ('architecture.json', 'architecture.svg', 'architecture.drawio')}
     # Validate before creating the directory. Refuse all existing paths including symlinks.
     args.output.mkdir(parents=True, exist_ok=False)
-    for name in ('architecture.json', 'architecture.svg', 'architecture.drawio'):
+    for name, content in files.items():
         with (args.output / name).open('xb') as dst:
-            dst.write(files[name].encode('utf8'))
+            dst.write(content)
     print('Created three proposed architecture files in', args.output)
 
 

@@ -63,6 +63,41 @@ class DiagramTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unique short'):
             architecture.render(self.model, icons)
 
+    @unittest.skipUnless(shutil.which('node'), 'Node is used only for diagram regeneration')
+    def test_reject_malformed_tasks_and_unpaired_surrogates(self):
+        icons = {n['icon']: dict(group='Service', name=n['icon'], image='PHN2Zy8+')
+                 for n in self.model['diagram']['nodes']}
+        first = self.model['diagram']['nodes'][0]
+        for ids in [[['T-001']], ['T-000'], ['T-001', 'T-001']]:
+            first['taskIds'] = ids
+            with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, 'task IDs'):
+                architecture.render(self.model, icons)
+        first['taskIds'] = ['T-001']
+        first['role'] = 'Broken \ud834'
+        with self.assertRaisesRegex(ValueError, 'Component role'):
+            architecture.render(self.model, icons)
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is used only for diagram regeneration')
+    def test_deep_frames_and_unicode_labels_remain_valid_in_both_formats(self):
+        node = self.model['diagram']['nodes'][0]
+        node.update(role='Order-Queue-Data-Processor-😀v2', taskIds=['T-001'])
+        icons = {node['icon']: dict(group='Service', name='Queue', image='PHN2Zy8+')}
+        frames = [dict(kind='tier', label='Tier ' + str(i), left=1, right=1, top=1, bottom=1)
+                  for i in range(24)]
+        self.model['diagram'] = dict(nodes=[node], groups=frames)
+        files = architecture.render(self.model, icons)
+        svg = ET.fromstring(files['architecture.svg'].encode('utf8'))
+        drawing = ET.fromstring(files['architecture.drawio'].encode('utf8'))
+        self.assertIn('😀', files['architecture.svg'])
+        self.assertIn('😀', files['architecture.drawio'])
+        rects = [r for r in svg.findall('{*}rect') if r.get('x') is not None]
+        self.assertEqual(len(rects), len(frames))
+        self.assertTrue(all(int(r.get('width')) >= 216 and int(r.get('height')) >= 178 for r in rects))
+        for geometry in drawing.iter('mxGeometry'):
+            for key in ('width', 'height'):
+                if key in geometry.attrib:
+                    self.assertGreater(float(geometry.get(key)), 0)
+
     @unittest.skipUnless(os.environ.get('AWS_ICONS_ZIP') and shutil.which('node'), 'local approved artwork required')
     def test_approved_archive(self):
         archive = Path(os.environ['AWS_ICONS_ZIP'])

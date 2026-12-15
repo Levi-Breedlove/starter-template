@@ -318,6 +318,17 @@ class BootstrapTests(unittest.TestCase):
                 self.assertFalse(self.target.exists())
                 path.write_bytes(original)
 
+    def test_partial_renderer_never_produces_a_package(self):
+        for name in ("scripts/architecture.py", "scripts/architecture.mjs", "docs/reference/architecture-diagrams.md"):
+            with self.subTest(asset=name):
+                path = self.source / name
+                original = path.read_bytes()
+                path.unlink()
+                with self.assertRaisesRegex(bootstrap.BootstrapError, name):
+                    self.plan()
+                self.assertFalse(self.target.exists())
+                path.write_bytes(original)
+
     def test_missing_required_consultation_guidance_blocks_before_writes(self):
         (self.source / "workflows/feature.md").unlink()
         before = snapshot(self.target)

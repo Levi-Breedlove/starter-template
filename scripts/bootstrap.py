@@ -37,6 +37,7 @@ REQUIRED = (
     "templates/requirements.md", "templates/bugfix.md", "templates/design.md", "templates/tasks.md",
     "guide/00-quickstart.md", "guide/02-aws-guidance-and-access.md", "guide/08-aws-emulator.md",
     "docs/reference/specification-operations.md", "docs/reference/task-execution.md",
+    "scripts/architecture.py", "scripts/architecture.mjs", "docs/reference/architecture-diagrams.md",
     "scripts/workflow.py", "scripts/check_repository.py", "workflow_engine/__init__.py", "workflow_engine/engine.py",
     "workflow_engine/delivery.py", "workflow_engine/context.py", "workflow_engine/specifications.py", "workflow_engine/runner.py", "workflow_engine/doctor.py", "workflow_engine/native_preflight.py",
 )
