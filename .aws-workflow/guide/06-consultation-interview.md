@@ -21,7 +21,7 @@ The first response should briefly state the understood outcome and constraints, 
 
 ## Conduct adaptive rounds
 
-Ask **one to three material questions at a time**. Choose the questions that unblock the next useful artifact or resolve the most consequential uncertainty. Explain why the answer changes the product, design, cost, or permitted action. Offer a recommendation with its rationale; allow a free-form answer or correction.
+Ask **zero to three material questions at a time**. Choose the questions that unblock the next useful artifact or resolve the most consequential uncertainty. Explain why the answer changes the product, design, cost, or permitted action. Offer a recommendation with its rationale; allow a free-form answer or correction.
 
 After each reply:
 

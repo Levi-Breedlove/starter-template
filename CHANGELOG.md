@@ -1,5 +1,16 @@
 # Release and upgrade notes
 
+## Unreleased candidate
+
+- Resume the selected eligible story with its pass condition and rejection case. Use `status --brief` for the short view.
+- Show remaining active effort separately from waiting. Existing tasks keep their IDs, review gates and execution policy. New story fields are opt-in.
+- Plan vertical slices around demonstrable outcomes. Record each failure case and the reason for each dependency.
+- Generate editable draw.io and SVG views from a project-owned architecture model using the included diagram guide. The starter contains no project diagram. Rendering uses Node.js and a verified official icon archive. Neither is needed for ordinary planning.
+
+## 1.0.2
+
+- Updated the developer README. The installed workflow was unchanged.
+
 ## 1.0.1
 
 - Provide a concise developer README for Codespaces onboarding and project organization. The first-feature guide follows one appointment-booking change from requirement through verification.

@@ -18,7 +18,7 @@ controls before recommendations. Preserve accepted choices in existing projects.
 
 Record known facts with sources, each material question and answer, consultant
 recommendations, accepted decisions, assumptions, and unresolved blockers.
-Ask one to three next questions after reading available context.
+Ask at most three consequential questions. Proceed without questions when the context is sufficient.
 
 ## First delivery and verification
 

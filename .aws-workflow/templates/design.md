@@ -26,7 +26,7 @@ For AWS choices, consult the existing official toolkit and current official docu
 - Request or event sequence: <including retries, concurrency, and partial completion>.
 - Identity, trust boundaries, network paths, and encryption: <applicable controls>.
 
-Use a compact diagram when interactions need one. Link shared architecture instead of copying it. For brownfield work, identify preserved components, source layout, IaC state/ownership, pipeline, and any explicit migration decision.
+When interactions need a view, follow the [AWS diagram guide](../docs/reference/architecture-diagrams.md). Keep the source model, editable draw.io and SVG together with the approved scope. Link shared architecture instead of copying it. For brownfield work, identify preserved components, source layout, IaC state/ownership, pipeline, and any explicit migration decision.
 
 ## DES-003 — Failure and preservation behavior
 

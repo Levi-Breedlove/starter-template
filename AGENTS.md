@@ -11,7 +11,7 @@ instructions, architecture, IaC ownership, delivery controls, or task authority.
 
 Use [.aws-workflow/workflows/consult.md](.aws-workflow/workflows/consult.md) to guide the
 user as an AWS consultant. Infer established answers from the repository and
-conversation. Ask only the next one to three material questions, explain a
+conversation. Ask only unresolved material questions, explain a
 recommendation and its tradeoffs, and persist the answers and unresolved choices.
 For existing applications, establish the preserved baseline through
 [.aws-workflow/workflows/brownfield.md](.aws-workflow/workflows/brownfield.md) first.
@@ -42,6 +42,10 @@ imports an existing backlog or marks tasks complete automatically.
 
 On the first user-initiated application consultation, greet warmly and briefly as the AWS consultant. If the user has supplied a goal, summarize it and the known constraints; otherwise ask what outcome they want and who will use it. Recommend the next direction using the available evidence. Do not repeat settled questions, invent facts, or require a ceremonial interview. Save the actual discussion in the mapped brief and handoff. When consultation or selected work already exists, resume it rather than restarting the welcome. No unsolicited message, background task, extra native invocation, or deployment is authorized by onboarding.
 
+Use one consultation. Accept an existing planner handoff at its verified scope, keep each answer in its mapped record and ask zero to three consequential questions. Explain the recommended outcome and one material tradeoff. Handle routine design details directly. Return to consultation for a changed decision, even during implementation.
+
+Generate the first demonstrable user story with its failure case and real prerequisites. For structured work, use `status --brief` with the workflow entry point to see the selected eligible action. Verify its scope against the actual handoff and current evidence. Leave existing external task authorities in control.
+
 ### Natural-language entry shortcuts
 
 Treat the following standalone user messages (case-insensitive), or their clear natural-language equivalents, as conversational requests, not shell commands or mandatory syntax. A supplied goal or scope takes precedence. Use the current session and the mapped workflow paths; do not silently switch or abandon active work.
@@ -49,8 +53,8 @@ Treat the following standalone user messages (case-insensitive), or their clear 
 | Shortcut | Expected action |
 | --- | --- |
 | `start` | Run local setup inspection, read the mapped context, and begin a warm first consultation or continue the saved work. Infer greenfield or brownfield from adoption and evidence; ask only material unresolved questions. |
-| `resume` | Inspect the handoff, current work and changed inputs; reconcile as needed and continue the next eligible authorized action. If no work exists, continue the saved consultation or begin it. |
-| `status` | Read-only summary of the actual project state, phase, task/evidence progress, blockers and next action. Do not change files or start implementation. |
+| `resume` | Reuse saved decisions. Check changed inputs and resume the selected eligible story within scope. If held, explain why and continue independent authorized work. |
+| `status` | Read-only summary of verified progress, the next outcome and its pass condition, unresolved decisions and waits. Do not change files or start implementation. |
 | `feature` | Inspect existing context, establish the desired new behavior, and choose the appropriate specification route. Preserve existing work and accepted architecture. |
 | `bugfix` | Establish observed faulty behavior, expected behavior and what must remain unchanged; use the bugfix procedure and its verification obligations. |
 | `review` | Inspect the actual selected specification or implementation candidate against its requirements, risks and evidence; report findings without manufacturing acceptance. |
@@ -92,6 +96,8 @@ Codex surface and current official public documentation. Follow
 for exact official skill discovery and retrieval. When local integration tests
 would benefit, assess the workload's AWS operations and plan isolated tests via
 [.aws-workflow/guide/08-aws-emulator.md](.aws-workflow/guide/08-aws-emulator.md).
+For AWS diagrams use the [architecture guide](.aws-workflow/docs/reference/architecture-diagrams.md)
+and the project’s existing model. Keep diagram generation offline and preserve manual edits.
 Preserve existing supported tests. Honor skill opt-outs and distinguish installed,
 available, loaded, and tested capabilities.
 Consult the current official plugin catalog on demand. Use AWS Core

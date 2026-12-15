@@ -18,7 +18,7 @@ Read the mapped project brief, existing answers, relevant code, and handoff befo
 
 ## Build the specification through consultation
 
-Use the [consultation interview](06-consultation-interview.md). Ask one to three material questions per round, save answers, and refine drafts as you go. Do not ask which service or database to use when requirements and research support an engineering recommendation. Label reversible planning assumptions and expose decisions with real business consequences.
+Use the [consultation interview](06-consultation-interview.md). Ask zero to three material questions per round, save answers, and refine drafts as you go. Do not ask which service or database to use when requirements and research support an engineering recommendation. Label reversible planning assumptions and expose decisions with real business consequences.
 
 Start from the [requirements](../templates/requirements.md), [design](../templates/design.md), and [tasks](../templates/tasks.md) templates, or the [bugfix template](../templates/bugfix.md). Correct relative links when copying. The CLI creates an initial skeleton; it does not supply missing product policy or prove that a design is sound.
 
@@ -39,6 +39,8 @@ Present the material scope and tradeoffs in plain language. When an actual decis
 The local `review` command records an actual decision and binds it to the current artifacts. Its `accepted` outcome may record a user decision or a review under real delegated authority; it does not authenticate either. Write the review notes first, then record their source with the CLI. A substantive change can make the recorded snapshot stale and require reconciliation. Task-plan snapshots exclude routine completion, activity, and evidence updates so recording progress does not itself invalidate the plan.
 
 ## Generate an implementable task graph
+
+Follow the [story field guide](../docs/reference/efficient-operation.md#select-the-next-outcome). For a booking retry, start with the customer seeing their original confirmation. Test the same key with changed details and prove that the previous booking stays intact. Link the API, storage, interface and access checks where relevant. Keep later live recovery work separately visible.
 
 Every task needs a bounded outcome, explicit requirement/design links, prerequisites, scope, acceptance, checks, and evidence obligations. Preserve the template's task heading, checkbox, and labeled fields. List each ID explicitly rather than using "all" or a range. Check that prerequisites exist, no dependency cycle exists, and every required requirement is covered.
 

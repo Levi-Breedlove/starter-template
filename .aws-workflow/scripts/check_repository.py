@@ -52,7 +52,7 @@ REQUIRED_CORE_PATHS = (
     "scripts/codex_hooks.py",
     "workflow_engine/__init__.py",
     "workflow_engine/engine.py",
-    "workflow_engine/context.py",
+    "workflow_engine/delivery.py", "workflow_engine/context.py",
     "workflow_engine/doctor.py",
     "workflow_engine/native_preflight.py",
     "workflow_engine/specifications.py",

@@ -5,6 +5,10 @@
 **Source:** <branch and commit; identify any uncommitted changes>
 **Environment:** <actual surface and execution environment>
 
+## Next useful outcome
+
+<First screen. Name the selected story and task, its passing result and rejection, latest scoped receipt, recommendation and any actual blocker with its resolver. Link the current estimate. Keep earlier narrative with the receipt.>
+
 ## Current outcome
 
 <State what is established, what is unfinished, and the next useful action. Distinguish planned, implemented, verified, and deployed states.>

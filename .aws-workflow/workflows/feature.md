@@ -26,7 +26,7 @@ Choose the route; do not ask the user to interpret process labels unless they ha
 
 ### 2. Interview and make behavior precise
 
-Use [Consult](consult.md) throughout planning, not only at project initialization. Read existing answers before asking one to three material questions at a time. Derive engineering implications, research technical uncertainty, and recommend defaults with rationale. Save answers and useful drafts after every round.
+Use [Consult](consult.md) throughout planning, not only at project initialization. Read existing answers before asking zero to three material questions at a time. Derive engineering implications, research technical uncertainty, and recommend defaults with rationale. Save answers and useful drafts after every round.
 
 Give requirements stable IDs. Describe actors, triggering conditions, required results, measurable limits, failure cases, and preserved behavior. Newly structured work uses EARS, for example: "WHEN a valid request is retried, THE booking service SHALL return the original result without creating another reservation." Select ubiquitous, event, state, unwanted, optional or combined patterns according to the behavior. Do not invent business thresholds to fill a template. Preserve an explicitly adopted existing contract format.
 
@@ -35,6 +35,8 @@ Analyze the requirement set for contradictory limits, ambiguous terms, unstated 
 Use `.aws-workflow/scripts/workflow.py analyze <work-id>` to obtain the current source-bound review request and syntax findings. Codex reads those sources, performs the semantic analysis, saves review notes and a schema-matching response, then imports it with `analyze --record`. The tool rejects stale inputs and unresolved blocker findings remain visible. The command prepares and records the review; it does not pretend a local syntax check performed the reasoning. See [specification operations](../docs/reference/specification-operations.md).
 
 ### 3. Design the implementation and its evidence
+
+When the design establishes a service path, follow the [diagram guidance](../docs/reference/architecture-diagrams.md). Reuse the project model if present. On a Site handoff inspect the existing architecture, diagrams and active specification before proposing any additions. Keep the visual, its short text explanation and cited decisions together. For a small change that leaves the architecture intact, link the existing view.
 
 Cover component responsibilities, interfaces, data ownership and lifecycle, request/event paths, errors, security boundaries, operations, costs, and verification at the depth the change needs. Link accepted decisions rather than copying them. Research material AWS guidance through [the existing official toolkit route](../guide/02-aws-guidance-and-access.md). Record sources and estimate assumptions.
 
@@ -55,6 +57,10 @@ For a standard requirements-first feature, present the completed requirement sco
 For Quick Spec, one combined review covers the three drafted artifacts; do not insert requirements and design approval stops. For a standard route, do not skip its reviews just because task drafting is convenient. Reviews may be performed within existing authority, but they must actually occur and identify who performed them.
 
 ### 5. Generate and check the task graph
+
+Start with a sentence a user can demonstrate. Build one path through the relevant interfaces, persisted state and access boundary. Pair its success with an explicit rejection or recovery. Split a prerequisite only if the demonstration cannot pass without it. Document why, then identify independent changes by write scope. When importing an accepted plan, group approved portions by story in the handoff, leaving the original tasks and their remaining criteria open.
+
+Use the [task template](../templates/tasks.md) for each new outcome. Follow [selection and estimation](../docs/reference/efficient-operation.md#select-the-next-outcome) to separate the first working result, integrated journey, engineering completion and release. Run the next eligible checks in the current session. Reuse verified results only for unchanged inputs, required behavior, environment and review scope.
 
 In `tasks.md`, give each task an independently reviewable outcome, requirement/design links, scope, real dependencies, checks, and completion evidence. Include migration, integration, operations, and verification work where the contract needs them. Mark optional scope explicitly; do not make required tests optional to obtain completion.
 
