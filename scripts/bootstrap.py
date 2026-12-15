@@ -29,7 +29,8 @@ MAX_FILE_BYTES = 1_048_576
 MAX_FILES = 350
 DOC_TREES = ("workflows", "templates", "guide", "runbooks", "costs", "security", "infrastructure", "docs/reference", "examples/consultation", "examples/booking-retries")
 DOC_FILES = ("docs/workflow-architecture.md", "docs/adapter-contracts.md", "docs/repository-map.md", "specs/README.md", "evidence/README.md", "delivery/README.md", "scripts/README.md", "evaluations/README.md")
-SCRIPT_FILES = ("scripts/workflow.py", "scripts/bootstrap.py", "scripts/codex_hooks.py", "scripts/check_repository.py")
+SCRIPT_FILES = ("scripts/workflow.py", "scripts/bootstrap.py", "scripts/codex_hooks.py", "scripts/check_repository.py",
+                "scripts/architecture.py", "scripts/architecture.mjs")
 REQUIRED = (
     "workflows/consult.md", "workflows/brownfield.md", "workflows/feature.md",
     "workflows/bugfix.md", "workflows/reconcile.md", "templates/project-brief.md",
@@ -277,6 +278,8 @@ Codex surface and current official public documentation. Follow
 for exact official skill discovery and retrieval. When local integration tests
 would benefit, assess the workload's AWS operations and plan isolated tests via
 [{NAMESPACE}/guide/08-aws-emulator.md]({NAMESPACE}/guide/08-aws-emulator.md).
+For AWS diagrams use the [architecture guide]({NAMESPACE}/docs/reference/architecture-diagrams.md)
+and the project’s existing model. Keep diagram generation offline and preserve manual edits.
 Preserve existing supported tests. Honor skill opt-outs and distinguish installed,
 available, loaded, and tested capabilities.
 Consult the current official plugin catalog on demand. Use AWS Core

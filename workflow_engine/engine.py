@@ -546,8 +546,12 @@ def _inspect(root: Path, work: Path, work_id: str, data: dict) -> dict:
             issue("warning", "stale-evidence", f"{result['id']} no longer identifies all current inputs, artifacts, and check definition.", result.get("record"))
 
     resolving = set()
+    # Cache only within this inspection. A new inspection rechecks every input.
+    resolved = {}
 
     def completion(task_id):
+        if task_id in resolved:
+            return resolved[task_id]
         task = tasks[task_id]
         if task_id in resolving:
             return False
@@ -556,8 +560,8 @@ def _inspect(root: Path, work: Path, work_id: str, data: dict) -> dict:
         result = result and all(check_id in evidence and evidence[check_id]["current"] and evidence[check_id]["result"] == "pass" for check_id in task["checks"])
         result = result and all(other in tasks and completion(other) for other in task["dependencies"])
         resolving.remove(task_id)
-        task["completion_valid"] = bool(result)
-        return bool(result)
+        task["completion_valid"] = resolved[task_id] = bool(result)
+        return resolved[task_id]
 
     for task_id, task in tasks.items():
         if task["checked"] and not completion(task_id):

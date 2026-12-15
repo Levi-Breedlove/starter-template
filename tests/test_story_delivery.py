@@ -210,6 +210,43 @@ class DeliveryTests(unittest.TestCase):
         self.assertFalse(r["delivery"]["suggestions"])
         self.assertFalse(build_context_packet(r)["tasks"])
 
+    def test_unclassified_questions_visible_without_becoming_new_holds(self):
+        doc = json.loads(self.meta.read_text())
+        doc["questions"] = [
+            dict(id="Q-001", prompt="Which queue?", why="Affects queue selection.",
+                 status="open", blocks=[]),
+            dict(id="Q-002", prompt="Who owns it?", why="Affects the design.",
+                 status="open", blocks=["design"]),
+        ]
+        self.meta.write_text(json.dumps(doc))
+        pending = brief(inspect_work(self.root))
+        self.assertIn("Which queue?", pending)
+        self.assertLess(pending.index("Who owns it?"), pending.index("Which queue?"))
+        self.assertNotIn("Which queue?", brief(advance(self.root, None, "tasks")))
+
+    def test_shared_prerequisites_recheck_on_next_inspection(self):
+        content = plan(structured=False)
+        for task, deps in (("T-004", "T-002, T-003"), ("T-003", "T-001"), ("T-002", "T-001")):
+            left, block = content.split("### " + task, 1)
+            content = left + "### " + task + block.replace("Prerequisites: none", "Prerequisites: " + deps, 1)
+        self.start(content)
+        (self.root / "check.md").write_text("Temporary test receipt.")
+        for idx, key in enumerate(IDS, 1):
+            src = key + ".txt"
+            (self.root / src).write_text("first")
+            record_evidence(self.root, None, f"CHK-{idx:03}", "check.md", "pass", "Fixture",
+                            "Temporary directory", "Fixture", "2026-12-13T01:00:00+00:00", [src])
+            content = content.replace(f"[ ] {key} complete\n- Activity: ready",
+                                      f"[x] {key} complete\n- Activity: complete")
+            self.tasks.write_text(content)
+            report = inspect_work(self.root)
+            if idx == 1:
+                self.assertEqual(report["eligible_tasks"], ["T-002", "T-003"])
+        self.assertTrue(all(t["completion_valid"] for t in report["tasks"]))
+        (self.root / "T-001.txt").write_text("revised")
+        changed = inspect_work(self.root)
+        self.assertTrue(all(not t["completion_valid"] for t in changed["tasks"]))
+
     def test_large_stories_obey_the_existing_budget(self):
         r = self.start(plan().replace("Customer sees result", "界" * 900))
         for limit in (2000, 6000):

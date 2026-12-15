@@ -1,0 +1,131 @@
+{
+  "name": "Example web application",
+  "diagram": {
+    "nodes": [
+      {
+        "id": "people",
+        "icon": "users",
+        "col": 1,
+        "row": 2,
+        "role": "Example users"
+      },
+      {
+        "id": "edge",
+        "icon": "cloudfront",
+        "col": 2,
+        "row": 1,
+        "role": "Web delivery"
+      },
+      {
+        "id": "web",
+        "icon": "s3",
+        "col": 3,
+        "row": 1,
+        "role": "Private web assets"
+      },
+      {
+        "id": "pool",
+        "icon": "cognito",
+        "col": 3,
+        "row": 3,
+        "role": "User pool"
+      },
+      {
+        "id": "http",
+        "icon": "apigateway",
+        "col": 3,
+        "row": 2,
+        "role": "HTTP API · JWT validation"
+      },
+      {
+        "id": "handler",
+        "icon": "lambda",
+        "col": 4,
+        "row": 2,
+        "role": "Application logic"
+      },
+      {
+        "id": "data",
+        "icon": "dynamodb",
+        "col": 5,
+        "row": 2,
+        "role": "Application data"
+      },
+      {
+        "id": "logs",
+        "icon": "cloudwatch",
+        "col": 4,
+        "row": 1,
+        "role": "Application logs"
+      }
+    ],
+    "groups": [
+      {
+        "kind": "cloud",
+        "label": "AWS Cloud",
+        "left": 2,
+        "right": 5,
+        "top": 1,
+        "bottom": 3
+      },
+      {
+        "kind": "region",
+        "label": "Region",
+        "left": 3,
+        "right": 5,
+        "top": 1,
+        "bottom": 3
+      }
+    ],
+    "links": [
+      {
+        "from": "people",
+        "to": "edge",
+        "label": "HTTPS",
+        "kind": "request"
+      },
+      {
+        "from": "edge",
+        "to": "web",
+        "label": "OAC",
+        "kind": "request"
+      },
+      {
+        "from": "people",
+        "to": "pool",
+        "label": "Code + PKCE",
+        "kind": "request"
+      },
+      {
+        "from": "people",
+        "to": "http",
+        "label": "HTTPS + access token",
+        "kind": "request"
+      },
+      {
+        "from": "pool",
+        "to": "http",
+        "label": "JWT issuer",
+        "kind": "trust"
+      },
+      {
+        "from": "http",
+        "to": "handler",
+        "label": "Invoke",
+        "kind": "request"
+      },
+      {
+        "from": "handler",
+        "to": "data",
+        "label": "Read / write",
+        "kind": "request"
+      },
+      {
+        "from": "handler",
+        "to": "logs",
+        "label": "Log events",
+        "kind": "logs"
+      }
+    ]
+  }
+}

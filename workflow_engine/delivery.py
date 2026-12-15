@@ -130,7 +130,10 @@ def brief(report):
             phase = report["phase"]
             if phase == "consultation":
                 phase = ROUTES[report["route"]][1]
-            _, questions = _questions(dict(report, phase=phase))
+            opened, questions = _questions(dict(report, phase=phase))
+            if report["phase"] == "consultation":
+                # Imported questions without a boundary are visible, never implicit holds.
+                questions = questions + [q for q in opened if not q.get("blocks")]
             for question in questions[:3]:
                 lines.append(f"{question['id']}  {question['prompt']}")
                 if question.get("recommendation"):
