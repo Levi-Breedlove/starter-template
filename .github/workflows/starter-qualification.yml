@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     env:
-      SOURCE: '566aeb2b1f18f27232ae3bfddfebef68b1d4858f'
+      SOURCE: '93e0b8ac436dfa967501278a8b44fb727296f4a6'
       BASE: '13f4d9686d590d9a4a82d4e314a138acd1e011a8'
       RELEASE: 'b3cd4c04114deea45b360c0a43feafea786914ba'
       PACKAGE: '16783efb7d38a91dae5702440c59428614d56243'
@@ -30,7 +30,7 @@ jobs:
             git -C inputs archive "${!name}" | tar -x -C "$name"
             echo "$name $(git -C inputs rev-parse "${!name}^{tree}")"
           done
-          test "$(git -C inputs rev-parse "$SOURCE^{tree}")" = "e4f7cd414d367657417f53a8b957a8f16cdbca35"
+          test "$(git -C inputs rev-parse "$SOURCE^{tree}")" = "f94a074cf2a301cf9701cdea5273211f3c9fff0d"
           python3 --version
           node --version
           curl --fail --silent --show-error --max-time 60 --proto '=https' 'https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip' -o icons.zip
@@ -42,6 +42,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B scripts/check_repository.py
+          python3 -B scripts/workflow.py --root . validate | tee ../validation.log
+          grep -F 'Phase: complete' ../validation.log
+          test "$(grep -c 'completion evidence: current pass' ../validation.log)" = 3
           python3 -B evaluations/compare_delivery.py --root ../BASE
           python3 -B evaluations/compare_delivery.py --root .
       - name: Run all offline tests
