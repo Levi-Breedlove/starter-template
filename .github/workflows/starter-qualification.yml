@@ -52,7 +52,7 @@ jobs:
           python3 -B -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee ../tests.log
           grep -x OK ../tests.log
           grep -E '^Ran 231 tests in ' ../tests.log
-          grep -E '^test_sustainable_lifecycle_is_seeded_without_imposing_a_stack .* ok
+          grep -E '^test_sustainable_lifecycle_is_seeded_without_imposing_a_stack .* ok$' ../tests.log
       - name: Verify two builds and the copied application
         shell: bash
         run: |
@@ -104,68 +104,6 @@ jobs:
           p.write_bytes(prior[Path(owned)])
           assert update('--apply') == 'applied'
           for path in ['src/application.py','project/brief.md','delivery/current-handoff.md','project/tech.md','delivery/environment-capabilities.md']:
-              assert (root/path).read_bytes() == prior[Path(path)]
-          manifest = Path('.aws-workflow/manifest.json')
-          managed = json.loads((Path('one')/manifest).read_bytes())['managed_files']
-          assert managed == json.loads((root/manifest).read_bytes())['managed_files']
-          for file, sha in managed.items():
-              assert hashlib.sha256((root/file).read_bytes()).hexdigest() == sha
-          after = files(root)
-          assert update('--apply') == 'unchanged' and files(root) == after
-          print('Managed files verified:',len(managed))
-          PY
- ../tests.log
-      - name: Verify two builds and the copied application
-        shell: bash
-        run: |
-          set -euo pipefail
-          for app in one two; do
-            python3 -B SOURCE/scripts/package_template.py --output "$app"
-            git -C "$app" init -q
-            git -C "$app" add --all
-            tree="$(git -C "$app" write-tree)"
-            echo "$app $tree $(git -C "$app" ls-files | wc -l) files"
-            test "$tree" = "$PACKAGE"
-          done
-          git -C one checkout-index --all --prefix="$PWD/app/"
-          git -C app init -q
-          git -C app add --all
-          test "$(git -C app write-tree)" = "$PACKAGE"
-          cd app
-          python3 -B .aws-workflow/scripts/workflow.py --root . doctor
-          python3 -B .aws-workflow/scripts/check_repository.py --root .
-          test ! -e .codex/workflow.json
-          test -z "$(git diff --name-only)"
-      - name: Exercise real v1.1.0 upgrade and conflicts
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -B - <<'PY'
-          import hashlib, json, subprocess, sys
-          from pathlib import Path
-          def files(root):
-              return {p.relative_to(root):p.read_bytes() for p in root.rglob('*') if p.is_file()}
-          root = Path('RELEASE')
-          def update(*args, blocked=False):
-              run = subprocess.run([sys.executable,'-B','SOURCE/scripts/bootstrap.py','--source','SOURCE','--target',str(root.resolve()),'--mode','greenfield','--upgrade','--json',*args],capture_output=True,text=True)
-              obj = json.loads(run.stdout)
-              assert (run.returncode != 0) == blocked, obj.get('error')
-              print(obj['status'], *args)
-              return obj['status']
-          for path in ['src/application.py','project/brief.md','delivery/current-handoff.md']:
-              with (root / path).open('ab') as out:
-                  out.write(b'\n# Synthetic local edit\n')
-          prior = files(root)
-          assert update() == 'preview' and files(root) == prior
-          owned = next(iter(json.loads((root/'.aws-workflow/manifest.json').read_bytes())['managed_files']))
-          p = root / owned
-          p.write_bytes(p.read_bytes()+b'\nlocal override\n')
-          modified = files(root)
-          for args in [[],['--apply']]:
-              assert update(*args,blocked=True) == 'blocked' and files(root) == modified
-          p.write_bytes(prior[Path(owned)])
-          assert update('--apply') == 'applied'
-          for path in ['src/application.py','project/brief.md','delivery/current-handoff.md']:
               assert (root/path).read_bytes() == prior[Path(path)]
           manifest = Path('.aws-workflow/manifest.json')
           managed = json.loads((Path('one')/manifest).read_bytes())['managed_files']
