@@ -35,8 +35,12 @@ Record the client version, installed plugin version (when reported), upstream so
 
 ## Sustainable environment baseline (only applicable checks)
 
-Record measured filesystem and inode headroom, relevant dependency/runtime
-versions, reproducible build/test inputs and recovery evidence. For container
+For each applicable workload, record the backing mount, free bytes and inodes,
+memory limit and headroom, observed peak, recovery margin and post-run usage.
+Distinguish small in-memory tests, temporary disk, bounded caches and durable
+data. Verify cleanup after success and failure, and persistence across repeats.
+Record relevant versions, reproducible inputs and recovery evidence. For Docker,
+identify the context, default builder, driver and any approved exception. For container
 workloads record image unique/shared layers, containers, volumes, build cache,
 log/archive usage, measured peak demand and margin; identify the owner and
 retention/recovery policy of persistent data and release artifacts. Mark

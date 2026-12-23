@@ -1,5 +1,10 @@
 # Release and upgrade notes
 
+## 1.1.2
+
+- Choose temporary storage by workload, verify automatic cleanup and protect persistent data. Measure memory and disk separately for tests, integration, builds and scans.
+- Prefer native tools throughout the repository. For Docker projects, verify the default Engine builder and bound cache growth. This update changes guidance and checks only. It installs no services and removes no data.
+
 ## 1.1.1
 
 - Use the maintainer's versioned guidance for each technology, and record the decision and verification in existing project records.

@@ -18,8 +18,10 @@ For meaningful increments, verify the actual built artifact and dependencies,
 including the user journey, relevant failure case and recovery/restart behavior.
 Record applicable technology-specific official guidance and observable results.
 Retain reproducible inputs and protected evidence, and return temporary resources
-to the approved baseline. On resource-intensive work, compare observed peak
-usage and remaining margin with the next build's needs. Follow the
+to the approved baseline. Repeat the relevant cycle with unchanged inputs and
+an intentional failure. Check that scratch data disappears, owned persistent
+state survives and caches remain bounded. Compare each operation's peak disk,
+inode and memory use with the next run's needs. Follow the
 [Codespaces lifecycle guide](07-codespaces.md) where applicable. Do not create
 new operational tooling or perform destructive maintenance without a specific gap
 and applicable authority.

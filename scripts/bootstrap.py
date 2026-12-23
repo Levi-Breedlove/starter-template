@@ -284,13 +284,31 @@ workarounds. Record the official source, applicable version, decision implicatio
 and actual verification with the existing technology foundation or work evidence.
 Reuse current evidence; disclose unavailable guidance or untested claims.
 
+Use native tooling across the repository. Check the root and applicable scoped
+instructions, build scripts, tests and CI for duplicate tools or conflicting
+defaults. Keep an existing exception when it solves a documented gap. Before
+replacing it, verify equivalent behavior and preserve approved controls.
+
+Choose storage by lifetime before writing. Use memory for small disposable
+tests when semantics and memory limits allow. Use a private temporary directory
+for larger scratch data after checking its backing mount. Clean up owned test
+resources on success and failure. Bound reusable caches. Protect unique work,
+credentials, persistent data and recovery evidence. Measure disk, inodes and
+memory separately per operation. Never apply a release build's space estimate
+to a lightweight test. Verify cleanup and persistence over repeated cycles.
+
+For Docker builds use the current context's default Docker Engine builder
+(bundled BuildKit, `docker` driver). Check effective overrides before building.
+Use another builder only for a verified capability gap with explicit approval.
+Do not create builders or switch contexts as a setup side effect.
+
 At onboarding and before resource-intensive work, check available capacity,
 recovery, dependency versions and local verification prerequisites. For each
 meaningful increment, implement the smallest useful journey, build and test the
 actual artifact and its dependencies, examine failures, retain reproducible
 inputs and evidence, then leave the environment ready for the next increment.
-Container workloads follow the [Codespaces lifecycle guide]({NAMESPACE}/guide/07-codespaces.md):
-use pinned reusable inputs, minimal builds, explicit persistent data ownership,
+Follow the [Codespaces lifecycle guide]({NAMESPACE}/guide/07-codespaces.md) for storage.
+For containers use pinned reusable inputs, minimal builds, explicit data ownership,
 ephemeral test workloads and measured cache/log retention. Apply only to the
 selected stack; do not add Docker or emulators to projects that need neither.
 Routine maintenance is part of delivery, not a separate recurring project.
@@ -367,6 +385,9 @@ For the selected stack, record reproducible build/test commands, dependency and
 artifact retention, persistent data ownership, resource capacity and recovery
 requirements. Prefer native supported capabilities. Keep unused technologies
 out of the baseline; record project-specific exceptions or changed decisions.
+For each extra tool, name the gap in the supported default and how to test
+the replacement. For Docker, verify the context's default Engine builder in
+local and CI commands. Keep exceptions explicit and approved.
 """,
         paths["structure"]: b"""# Repository structure
 
@@ -471,8 +492,13 @@ Record available Codex surface/version, repository access, local verification
 commands, and capability evidence when observed. Distinguish installed, available,
 loaded, and tested plugins. Public documentation checks do not need account access.
 
-Record filesystem capacity and recovery requirements before heavy work. Where
-containers apply, record Docker/Compose/BuildKit versions and observed storage
+For each applicable workload (quick test, integration, build, scan), record the
+backing mount, available bytes and inodes, memory limit and headroom, measured
+peak, recovery margin and post-run usage. Mark unknowns. Choose in-memory,
+temporary disk, bounded cache or durable storage by size and required lifetime.
+Record cleanup on success and failure and persistence across repeated runs.
+Where containers apply, record the context, default builder and driver,
+Docker/Compose/BuildKit versions and observed storage
 by category, shared-layer accounting, peak build/test usage and a capacity
 margin. Classify persistent data, protected evidence and reproducible artifacts;
 record the retention owner and authorized cleanup boundary. Use actual observed

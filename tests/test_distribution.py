@@ -16,6 +16,31 @@ def run(*args, cwd):
 
 
 class DistributionTest(unittest.TestCase):
+    def test_package_scratch_cleanup_and_sibling_preservation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            keep = base / "keep.txt"
+            keep.write_bytes(b"unrelated work")
+            for attempt in ("one", "two"):
+                target = base / attempt
+                run(sys.executable, "-B", "scripts/package_template.py", "--output", str(target), cwd=ROOT)
+                self.assertTrue((target / ".aws-workflow/manifest.json").is_file())
+            self.assertEqual(set(base.iterdir()), {keep, base / "one", base / "two"})
+            # Fail inside the private staging directory after installation.
+            code = (
+                "import sys; from pathlib import Path; from unittest.mock import patch\n"
+                "sys.path.insert(0, 'scripts')\n"
+                "import package_template as package\n"
+                "with patch.object(package.shutil, 'copyfile', side_effect=OSError('fixture failure')):\n"
+                "    package.build_distribution(Path.cwd(), Path(sys.argv[1]))\n"
+            )
+            result = subprocess.run([sys.executable, "-B", "-c", code, str(base / "failed")],
+                                    cwd=ROOT, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("fixture failure", result.stderr)
+            self.assertEqual(set(base.iterdir()), {keep, base / "one", base / "two"})
+            self.assertEqual(keep.read_bytes(), b"unrelated work")
+
     def test_packaged_booking_correction_and_resume(self):
         """Exercise the installed CLI on a synthetic, pre-existing local contract."""
         from datetime import datetime, timezone

@@ -81,8 +81,9 @@ During onboarding, identify relevant upstream guides and actual tool versions.
 Use official AWS sources for AWS choices and technology-maintainer guidance for
 other choices. Establish a sustainable development baseline, including capacity
 and recovery, in the existing technology and environment records. Follow the
-[Codespaces lifecycle guide](07-codespaces.md) for container workloads; skip
-irrelevant tooling and do not install or run optional services by default.
+[Codespaces lifecycle guide](07-codespaces.md) to choose storage by lifetime
+and size, and check the default builder only for Docker workloads. Skip
+irrelevant tooling and leave optional services off until needed.
 
 ## Follow the work as the artifacts develop
 
