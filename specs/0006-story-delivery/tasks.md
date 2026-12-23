@@ -16,8 +16,8 @@
 
 ### T-002 — Show remaining effort without losing the consultation
 
-- [x] T-002 complete
-- Activity: complete
+- [ ] T-002 complete
+- Activity: needs verification
 - Contract / design: REQ-003, REQ-004 / DES-002
 - Prerequisites: T-001
 - Dependency reason: The concise forecast and consultation use the verified task selection.
@@ -31,8 +31,8 @@
 
 ### T-003 — Verify the distributable workflow
 
-- [x] T-003 complete
-- Activity: complete
+- [ ] T-003 complete
+- Activity: needs verification
 - Contract / design: REQ-005 / DES-003
 - Prerequisites: T-001, T-002
 - Dependency reason: The distribution includes both changes.

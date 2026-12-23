@@ -7,6 +7,8 @@
 - Plan vertical slices around demonstrable outcomes. Record each failure case and the reason for each dependency.
 - Generate editable draw.io and SVG views from a project-owned architecture model using the included diagram guide. The starter contains no project diagram. Rendering uses Node.js and a verified official icon archive. Neither is needed for ordinary planning.
 
+- Make technology-specific upstream documentation, environment capacity and sustainable build/test/container lifecycle part of ordinary application onboarding and delivery. Preserve approval boundaries and existing project-owned records; no new runtime or automatic cleanup is introduced.
+
 ## 1.0.2
 
 - Updated the developer README. The installed workflow was unchanged.

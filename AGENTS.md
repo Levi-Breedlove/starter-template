@@ -38,6 +38,30 @@ Treat the following standalone user messages (case-insensitive), or their clear 
 
 A shortcut does not grant additional authority, accept a future artifact, launch a separate native model, or authorize account access or deployment. Retain the existing rules for local work, evidence and review. When the developer is in the bootstrap source rather than an adopted application, `start` helps them adopt into a separate application first if their intent is a new application; otherwise respect the current framework-maintenance handoff. Do not treat template-maintenance records as application context.
 
+### Technology-specific guidance and sustainable development
+
+Use AWS Core and official AWS documentation for AWS decisions; use the relevant
+technology maintainer's documentation, versioned manuals, release notes and
+security advisories for non-AWS decisions (for example Docker, GitHub Codespaces,
+Kubernetes, Helm, language runtimes, frameworks and databases). Inspect installed
+versions and existing code first; prefer supported native features over custom
+workarounds. Record the official source, applicable version, decision implication
+and actual verification with the existing technology foundation or work evidence.
+Reuse current evidence; disclose unavailable guidance or untested claims.
+
+At onboarding and before resource-intensive work, check available capacity,
+recovery, dependency versions and local verification prerequisites. For each
+meaningful increment, implement the smallest useful journey, build and test the
+actual artifact and its dependencies, examine failures, retain reproducible
+inputs and evidence, then leave the environment ready for the next increment.
+Container workloads follow the [Codespaces lifecycle guide](guide/07-codespaces.md):
+use pinned reusable inputs, minimal builds, explicit persistent data ownership,
+ephemeral test workloads and measured cache/log retention. Apply only to the
+selected stack; do not add Docker or emulators to projects that need neither.
+Routine maintenance is part of delivery, not a separate recurring project.
+Never infer deletion, registry publication, rebuild, resizing, deployment or
+spending authority from these standards.
+
 ## Select the appropriate route
 
 | Work | Procedure |

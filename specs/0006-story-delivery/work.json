@@ -4,7 +4,7 @@
   "title": "Consult once and resume verified user outcomes",
   "mode": "brownfield",
   "route": "quick",
-  "phase": "complete",
+  "phase": "implementation",
   "artifacts": {
     "requirements": "requirements.md",
     "design": "design.md",
@@ -272,6 +272,30 @@
       ],
       "reopened_tasks": [
         "T-001",
+        "T-002",
+        "T-003"
+      ]
+    },
+    {
+      "id": "SYNC-0002",
+      "observed_at": "2026-12-23T01:38:23.591476+00:00",
+      "reason": "The development lifecycle candidate changes the consultation guidance and generated project records. Preserve the v1.1.0 results for their original inputs and reverify this candidate before release.",
+      "preview_fingerprint": "1632be0e347e1e0683cdd50d9c25657df4cd3622f8544f51fad8fb05e0ae1eb6",
+      "from_phase": "complete",
+      "to_phase": "implementation",
+      "changed_paths": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "distribution/README.md.in",
+        "docs/reference/sources.md",
+        "guide/00-quickstart.md",
+        "guide/04-maintain-and-release.md",
+        "guide/07-codespaces.md",
+        "scripts/bootstrap.py",
+        "templates/environment-capabilities.md",
+        "tests/test_bootstrap.py"
+      ],
+      "reopened_tasks": [
         "T-002",
         "T-003"
       ]

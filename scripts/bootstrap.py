@@ -273,6 +273,30 @@ reproduced failures or a required gate. Stop optional work once sufficient
 evidence exists. Compare efficiency only after correctness, preservation and
 authority requirements pass; report actual measurements and unknown usage.
 
+### Technology-specific guidance and sustainable development
+
+Use AWS Core and official AWS documentation for AWS decisions; use the relevant
+technology maintainer's documentation, versioned manuals, release notes and
+security advisories for non-AWS decisions (for example Docker, GitHub Codespaces,
+Kubernetes, Helm, language runtimes, frameworks and databases). Inspect installed
+versions and existing code first; prefer supported native features over custom
+workarounds. Record the official source, applicable version, decision implication
+and actual verification with the existing technology foundation or work evidence.
+Reuse current evidence; disclose unavailable guidance or untested claims.
+
+At onboarding and before resource-intensive work, check available capacity,
+recovery, dependency versions and local verification prerequisites. For each
+meaningful increment, implement the smallest useful journey, build and test the
+actual artifact and its dependencies, examine failures, retain reproducible
+inputs and evidence, then leave the environment ready for the next increment.
+Container workloads follow the [Codespaces lifecycle guide]({NAMESPACE}/guide/07-codespaces.md):
+use pinned reusable inputs, minimal builds, explicit persistent data ownership,
+ephemeral test workloads and measured cache/log retention. Apply only to the
+selected stack; do not add Docker or emulators to projects that need neither.
+Routine maintenance is part of delivery, not a separate recurring project.
+Never infer deletion, registry publication, rebuild, resizing, deployment or
+spending authority from these standards.
+
 Use the relevant official Agent Toolkit for AWS plugins available on this
 Codex surface and current official public documentation. Follow
 [{NAMESPACE}/guide/02-aws-guidance-and-access.md]({NAMESPACE}/guide/02-aws-guidance-and-access.md)
@@ -328,7 +352,22 @@ reviewable scope and route; continue implementation only within actual task
 authority. Establish acceptance criteria and the evidence required to verify them.
 """.encode(),
         paths["requirements"]: b"# Project requirements\n\n## Outcomes and system-wide acceptance criteria\n\n## Constraints and open decisions\n",
-        paths["tech"]: b"# Technology and engineering standards\n\n## Accepted stack, services and tools\n\n## Standards and decision references\n",
+        paths["tech"]: b"""# Technology and engineering standards
+
+## Accepted stack, services and tools
+
+Record selected versions, support/maintenance constraints and owners. Cite the
+relevant maintainer's official guidance (AWS Core for AWS decisions; upstream
+sources for other technologies). Keep decisions, rationale and verified evidence
+linked here or in the applicable work record; do not invent check results.
+
+## Standards and decision references
+
+For the selected stack, record reproducible build/test commands, dependency and
+artifact retention, persistent data ownership, resource capacity and recovery
+requirements. Prefer native supported capabilities. Keep unused technologies
+out of the baseline; record project-specific exceptions or changed decisions.
+""",
         paths["structure"]: b"""# Repository structure
 
 Use this foundation to record where work belongs, who owns each component and
@@ -431,6 +470,13 @@ and any remaining adoption gaps. Do not import or migrate infrastructure here.
 Record available Codex surface/version, repository access, local verification
 commands, and capability evidence when observed. Distinguish installed, available,
 loaded, and tested plugins. Public documentation checks do not need account access.
+
+Record filesystem capacity and recovery requirements before heavy work. Where
+containers apply, record Docker/Compose/BuildKit versions and observed storage
+by category, shared-layer accounting, peak build/test usage and a capacity
+margin. Classify persistent data, protected evidence and reproducible artifacts;
+record the retention owner and authorized cleanup boundary. Use actual observed
+results, not default estimates. Omit checks irrelevant to the selected stack.
 
 No AWS credentials, accounts, permissions, regions, resources, deployment access,
 native hooks, or model orchestration are configured or tested by adoption.

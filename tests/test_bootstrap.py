@@ -91,6 +91,30 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("do not silently switch or abandon active work", instructions)
         self.assertIn("A shortcut does not grant additional authority", instructions)
 
+    def test_sustainable_lifecycle_is_seeded_without_imposing_a_stack(self):
+        source = SCRIPT.parents[1]
+        plan = bootstrap.build_plan(source, self.target, "greenfield", visible_records=True)
+        files = {item.relative: item.content for item in plan.writes}
+        instructions = files["AGENTS.md"].decode()
+        self.assertIn("Technology-specific guidance and sustainable development", instructions)
+        self.assertIn(".aws-workflow/guide/07-codespaces.md", instructions)
+        self.assertIn("do not add Docker or emulators", instructions)
+        self.assertIn("temporary tests", files[".aws-workflow/guide/07-codespaces.md"].decode())
+        self.assertIn("upstream", files["project/tech.md"].decode())
+        self.assertIn("peak build/test usage", files["delivery/environment-capabilities.md"].decode())
+        self.assertNotIn("Dockerfile", files)
+        self.assertNotIn("compose.yaml", files)
+        manifest = json.loads(files[".aws-workflow/manifest.json"])
+        for relative in (".aws-workflow/guide/07-codespaces.md", ".aws-workflow/scripts/bootstrap.py"):
+            self.assertEqual(manifest["managed_files"][relative], bootstrap.digest(files[relative]))
+        self.assertFalse(self.target.exists())
+        write(self.target, "project/tech.md", "# Existing company technology standards\n")
+        brownfield = bootstrap.build_plan(source, self.target, "brownfield", tech="project/tech.md")
+        self.assertNotIn("project/tech.md", {item.relative for item in brownfield.writes})
+        self.assertIn("project/tech.md", brownfield.preserved)
+        self.assertEqual((self.target / "project/tech.md").read_text(encoding="utf-8"),
+                         "# Existing company technology standards\n")
+
     def test_greenfield_preview_has_no_effect_and_apply_starts_fresh(self):
         before_source = snapshot(self.source)
         plan = self.plan()

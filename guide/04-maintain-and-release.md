@@ -12,6 +12,18 @@ Read the current handoff, relevant tasks, worktree state, latest candidate, and 
 
 Run `context --compact` from the application root to recover saved work and its next action. For a bounded native run, use `run-status <run-id>` to inspect the recorded candidate and attempt state before taking another action. Use the [rollback runbook](../runbooks/rollback.md) to recover an AWS deployment.
 
+## Maintain the development environment as work proceeds
+
+For meaningful increments, verify the actual built artifact and dependencies,
+including the user journey, relevant failure case and recovery/restart behavior.
+Record applicable technology-specific official guidance and observable results.
+Retain reproducible inputs and protected evidence, and return temporary resources
+to the approved baseline. On resource-intensive work, compare observed peak
+usage and remaining margin with the next build's needs. Follow the
+[Codespaces lifecycle guide](07-codespaces.md) where applicable. Do not create
+new operational tooling or perform destructive maintenance without a specific gap
+and applicable authority.
+
 ## Prepare the release candidate
 
 Use [Release](../workflows/release.md) and the [release template](../templates/release.md). Identify the source or patch, built artifact, environment configuration, IaC candidate, target scope, verification, review, and recovery method. Prepare cost assumptions and operational acceptance before asking for a consequential decision that has not already been made.
