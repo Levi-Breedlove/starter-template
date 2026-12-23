@@ -1,194 +1,65 @@
-name: Starter qualification
+name: Verify and tag Starter Template v1.1.2
 on:
   push:
     branches: ['codex/qualify-starter-v1.1.2']
     paths: ['.github/workflows/starter-qualification.yml']
 permissions: {}
 jobs:
-  distribution:
-    if: github.repository == 'Levi-Breedlove/starter-template' && github.event.repository.private == false
+  tag:
+    if: github.repository == 'Levi-Breedlove/starter-template' && github.event.repository.private == false && github.event.before == '504d15282323aef6ae97c509ed76643ba4986edb' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 5
+    permissions:
+      contents: write
     env:
-      SOURCE: '51209950e1f2707f85af86aea73e8527e854df63'
-      BASE: 'b9e019027a1382c1490f18357e5b3680bef3fed5'
-      RELEASE: 'aa0a1db9cf403778181a61cf53fafa85aebc762c'
+      MERGED: '34754402434a187fb0b5af8a138dd6c839bb17c6'
+      SOURCE_TREE: '0e46c76db0d2727317d86726bf8d7185021c5a2d'
+      RELEASE: 'fff9e9fcac93548e3f77e5ca8a107d6865d01192'
       PACKAGE: 'e88941e778f56bc895b03bc70908d016266437c0'
-      PYTHONDONTWRITEBYTECODE: '1'
+      PRIOR: 'aa0a1db9cf403778181a61cf53fafa85aebc762c'
       GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
       AWS_EC2_METADATA_DISABLED: 'true'
     steps:
-      - name: Inspect immutable public inputs
+      - name: Verify public commits, mapped evidence and full distribution before tagging
         shell: bash
         run: |
           set -euo pipefail
-          git init -q inputs
-          git -C inputs fetch --quiet --depth=1 --no-tags https://github.com/Levi-Breedlove/starter-template.git "$SOURCE" "$BASE" "$RELEASE"
-          for name in SOURCE BASE RELEASE; do
-            test "$(git -C inputs rev-parse "${!name}^{commit}")" = "${!name}"
-            mkdir "$name"
-            git -C inputs archive "${!name}" | tar -x -C "$name"
-            echo "$name $(git -C inputs rev-parse "${!name}^{tree}")"
-          done
-          test "$(git -C inputs rev-parse "$SOURCE^{tree}")" = "6c6afe20ce2cef64d4d2168057f39d5a5e4f50f4"
-          python3 --version
-          node --version
-          curl --fail --silent --show-error --max-time 60 --proto '=https' 'https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip' -o icons.zip
-          echo 'd2d166c453526471749d520e0db022c459abef759d2946cf2dd1d1c992dc6526  icons.zip' | sha256sum --check -
-          echo "AWS_ICONS_ZIP=$PWD/icons.zip" >> "$GITHUB_ENV"
-      - name: Verify source and selection behavior
-        working-directory: SOURCE
-        shell: bash
-        run: |
-          set -euo pipefail
+          git init -q source
+          git -C source fetch --quiet --no-tags --depth=2 https://github.com/Levi-Breedlove/starter-template.git refs/heads/main:refs/heads/verified-source refs/heads/template:refs/heads/published-app
+          test "$(git -C source rev-parse verified-source)" = "$MERGED"
+          test "$(git -C source rev-parse 'verified-source^{tree}')" = "$SOURCE_TREE"
+          test "$(git -C source rev-parse published-app)" = "$RELEASE"
+          test "$(git -C source rev-parse 'published-app^')" = "$PRIOR"
+          test "$(git -C source rev-parse 'published-app^{tree}')" = "$PACKAGE"
+          git -C source checkout -q --detach "$MERGED"
+          cd source
           python3 -B scripts/check_repository.py
           python3 -B scripts/workflow.py --root . validate | tee ../validation.log
-          grep -F 'Phase: implementation' ../validation.log
-          test "$(grep -c 'completion evidence: current pass' ../validation.log)" = 1
-          python3 -B evaluations/compare_delivery.py --root ../BASE
-          python3 -B evaluations/compare_delivery.py --root .
-      - name: Run all offline tests
-        working-directory: SOURCE
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -B -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee ../tests.log
-          grep -x OK ../tests.log
-          grep -E '^Ran 233 tests in ' ../tests.log
-          grep -E '^test_sustainable_lifecycle_is_seeded_without_imposing_a_stack .* ok$' ../tests.log
-          grep -E '^test_storage_policy_reaches_both_adoption_modes .* ok$' ../tests.log
-          grep -E '^test_package_scratch_cleanup_and_sibling_preservation .* ok$' ../tests.log
-      - name: Verify two builds and the copied application
-        shell: bash
-        run: |
-          set -euo pipefail
-          for app in one two; do
-            python3 -B SOURCE/scripts/package_template.py --output "$app"
-            git -C "$app" init -q
-            git -C "$app" add --all
-            tree="$(git -C "$app" write-tree)"
-            echo "$app $tree $(git -C "$app" ls-files | wc -l) files"
-            test "$tree" = "$PACKAGE"
-          done
-          git -C one checkout-index --all --prefix="$PWD/app/"
-          git -C app init -q
-          git -C app add --all
-          test "$(git -C app write-tree)" = "$PACKAGE"
-          cd app
+          grep -F 'Phase: complete' ../validation.log
+          test "$(grep -c 'completion evidence: current pass' ../validation.log)" = 3
+          python3 -B scripts/package_template.py --output ../candidate
+          cd ../candidate
+          git init -q
+          git add --all
+          test "$(git write-tree)" = "$PACKAGE"
+          test "$(git ls-files | wc -l)" = 106
           python3 -B .aws-workflow/scripts/workflow.py --root . doctor
           python3 -B .aws-workflow/scripts/check_repository.py --root .
-          test ! -e .codex/workflow.json
-          test -z "$(git diff --name-only)"
-      - name: Exercise real v1.1.1 upgrade and conflicts
+          git diff --exit-code
+          echo "Verified $MERGED and 106 files at $RELEASE with tree $PACKAGE"
+      - name: Confirm default and create only the absent v1.1.2 tag
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B - <<'PY'
-          import hashlib, json, subprocess, sys
-          from pathlib import Path
-          def files(root):
-              return {p.relative_to(root):p.read_bytes() for p in root.rglob('*') if p.is_file()}
-          root = Path('RELEASE')
-          def update(*args, blocked=False):
-              run = subprocess.run([sys.executable,'-B','SOURCE/scripts/bootstrap.py','--source','SOURCE','--target',str(root.resolve()),'--mode','greenfield','--upgrade','--json',*args],capture_output=True,text=True)
-              obj = json.loads(run.stdout)
-              assert (run.returncode != 0) == blocked, obj.get('error')
-              print(obj['status'], *args)
-              return obj['status']
-          for path in ['src/application.py','project/brief.md','delivery/current-handoff.md','project/tech.md','delivery/environment-capabilities.md']:
-              with (root / path).open('ab') as out:
-                  out.write(b'\n# Synthetic local edit\n')
-          prior = files(root)
-          assert update() == 'preview' and files(root) == prior
-          owned = next(iter(json.loads((root/'.aws-workflow/manifest.json').read_bytes())['managed_files']))
-          p = root / owned
-          p.write_bytes(p.read_bytes()+b'\nlocal override\n')
-          modified = files(root)
-          for args in [[],['--apply']]:
-              assert update(*args,blocked=True) == 'blocked' and files(root) == modified
-          p.write_bytes(prior[Path(owned)])
-          assert update('--apply') == 'applied'
-          for path in ['src/application.py','project/brief.md','delivery/current-handoff.md','project/tech.md','delivery/environment-capabilities.md']:
-              assert (root/path).read_bytes() == prior[Path(path)]
-          manifest = Path('.aws-workflow/manifest.json')
-          managed = json.loads((Path('one')/manifest).read_bytes())['managed_files']
-          assert managed == json.loads((root/manifest).read_bytes())['managed_files']
-          for file, sha in managed.items():
-              assert hashlib.sha256((root/file).read_bytes()).hexdigest() == sha
-          after = files(root)
-          assert update('--apply') == 'unchanged' and files(root) == after
-          print('Managed files verified:',len(managed))
-          PY
-      - name: Exercise the default builder and isolated storage on this runner
-        shell: bash
-        run: |
-          set -euo pipefail
-          docker version --format '{{.Server.Version}}'
-          docker compose version
-          docker buildx version
-          test "$(docker context show)" = default
-          test -z "${BUILDX_BUILDER:-}"
-          docker buildx inspect default | tee builder.log
-          grep -Eq '^Driver:[[:space:]]+docker$' builder.log
-          df -B1 -T . /tmp
-          df -i . /tmp
-          findmnt -T /tmp -n -o TARGET,FSTYPE
-          free -b
-          # The fixture uses only the runner's shell and its shared libraries.
-          mkdir -p probe/fs
-          cd probe
-          cp --parents -L /bin/dash $(ldd /bin/dash | awk '$3 ~ /^\// {print $3} $1 ~ /^\// {print $1}') fs
-          printf '%s\n' 'FROM scratch' 'COPY fs/ /' 'ENTRYPOINT ["/bin/dash", "-ec"]' > Dockerfile
-          printf '%s\n' '*' '!fs/' '!fs/**' > .dockerignore
-          export COMPOSE_PROJECT_NAME=storage${GITHUB_RUN_ID}r${GITHUB_RUN_ATTEMPT}
-          export PROBE_IMAGE=${COMPOSE_PROJECT_NAME}:local
-          cat > compose.yaml <<'YML'
-          services:
-            probe:
-              image: ${PROBE_IMAGE}
-              pull_policy: never
-              network_mode: none
-              read_only: true
-              tmpfs:
-                - /scratch:size=4194304
-              volumes:
-                - state:/state
-          volumes:
-            state: {}
-          YML
-          docker compose config --quiet
-          test -z "$(docker volume ls -q --filter name="^${COMPOSE_PROJECT_NAME}_state$")"
-          for round in 1 2; do
-            docker build --progress=plain -t "$PROBE_IMAGE" . 2>&1 | tee "../build-$round.log"
-            docker image inspect "$PROBE_IMAGE" --format '{{json .RootFS.Layers}}' > "../layers-$round"
-            if [ "$round" = 1 ]; then
-              docker compose run --rm --no-deps probe 'test ! -e /state/value && echo preserved > /state/value'
-            else
-              grep -F CACHED ../build-2.log
-              cmp ../layers-1 ../layers-2
-            fi
-            docker compose run --rm --no-deps probe '
-              test ! -e /scratch/transient
-              read -r data < /state/value
-              test "$data" = preserved
-              echo success > /scratch/transient
-              echo "persistent data read and scratch written"
-            '
-            rc=0
-            docker compose run --rm --no-deps probe 'test ! -e /scratch/transient; echo failure > /scratch/transient; exit 17' || rc=$?
-            test "$rc" = 17
-            docker compose run --rm --no-deps probe 'test ! -e /scratch/transient; read -r data < /state/value; test "$data" = preserved'
-            test -z "$(docker ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"
-            test "$(docker volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")" = "${COMPOSE_PROJECT_NAME}_state"
-            docker compose down
-            docker volume inspect "${COMPOSE_PROJECT_NAME}_state" --format '{{.Name}}'
-            docker system df
-            docker buildx du --builder default | tail -4
-            df -B1 . /tmp
-            echo "Round $round: retained named state, no test containers, clean scratch after success and expected exit $rc"
-          done
-          # Only the newly created synthetic volume and fixture image on this isolated runner.
-          docker volume rm "${COMPOSE_PROJECT_NAME}_state"
-          docker image rm "$PROBE_IMAGE"
-          test -z "$(docker volume ls -q --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"
-          echo "Scoped fixture teardown verified"
+          repo='repos/Levi-Breedlove/starter-template'
+          test "$(gh api "$repo" --jq '.default_branch')" = template
+          test "$(gh api "$repo" --jq '.is_template')" = true
+          test "$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')" = "$MERGED"
+          test "$(gh api "$repo/git/ref/heads/template" --jq '.object.sha')" = "$RELEASE"
+          test "$(gh api "$repo/git/commits/$RELEASE" --jq '.tree.sha')" = "$PACKAGE"
+          test "$(gh api "$repo/git/matching-refs/tags/v1.1.2" --jq 'length')" = 0
+          gh api --method POST "$repo/git/refs" -f ref=refs/tags/v1.1.2 -f sha="$RELEASE" --jq '.ref, .object.sha'
+          test "$(gh api "$repo/git/ref/tags/v1.1.2" --jq '.object.sha')" = "$RELEASE"
