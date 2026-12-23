@@ -1,5 +1,5 @@
 {
-  "agent_block_sha256": "56746618b461ccc1adf91d22271b934e7dbc941d284db841a6692c79d3036da6",
+  "agent_block_sha256": "43e0bdddd572388a7eca6d8bc0ae24f184696fe77539599fdb52e4e93c2341e1",
   "editable_project_records": [
     "delivery/current-handoff.md",
     "delivery/environment-capabilities.md",
@@ -23,7 +23,7 @@
     ".aws-workflow/docs/reference/bootstrap.md": "e9a5df7959bd457c452589f7e5a13046ac81a4011d37a9f67d4baf184ccc5069",
     ".aws-workflow/docs/reference/efficient-operation.md": "c63eee66d6db06e1dc88f2e74b077d56d08b4943fc2121963c92368278c2d704",
     ".aws-workflow/docs/reference/native-hooks.md": "73777887520f0ffa5ec1895201ede6336c7bbf8cfb6738fa58ee4d92d508442b",
-    ".aws-workflow/docs/reference/sources.md": "c554ffcad4d9b76874a40ccbbbc6043c393df6d4174eeea84875322b085ac8bb",
+    ".aws-workflow/docs/reference/sources.md": "70d52b96f6fec290dfae09d1c1c684d058a47bd7dcf6780d6546ca1dd3559782",
     ".aws-workflow/docs/reference/specification-operations.md": "b4b82b758acee5d3f8fcc8832c016f8e48b6cb3b74b141adccbe152752a42ba9",
     ".aws-workflow/docs/reference/task-execution.md": "f7f424079bd1fe68c8b3eb6d5f1ff20e43718ce0a6eb74dc1f3123ecc8652107",
     ".aws-workflow/docs/reference/workflow-contract.md": "ebb5164a70c3b98f61ceada447d929f3f26ad30729029cd962fe018cb43062f1",
@@ -39,14 +39,14 @@
     ".aws-workflow/examples/consultation/README.md": "a6e58584a76384e03d15bddb4e21e8a7e775ec36ac17ac1c46cb47d484a05776",
     ".aws-workflow/examples/consultation/brownfield.md": "23cc4fad23b3c33b299b82f4304708bf4c593882035ab4efb1adc0fced83f335",
     ".aws-workflow/examples/consultation/greenfield.md": "e6f41eace512c5d24a3dfebdd7e00fb95d0cdd73d55e35a55216230761f4ec92",
-    ".aws-workflow/guide/00-quickstart.md": "45979c0c6df22deeddcffa4a93edff91adc2a38ca4aa488d9349985e40d43070",
+    ".aws-workflow/guide/00-quickstart.md": "fb668adec630c1414a6453e2b711116f82a3ef59f69b2bbe0c986f3060342b6d",
     ".aws-workflow/guide/01-start-here.md": "22d83e2ed9b47419309552e96df99ffe816228c7316d253caa5bb10a583c549b",
     ".aws-workflow/guide/02-aws-guidance-and-access.md": "d8bd7e544fbac1bd56e99e87e6ea0ff695d1c6422cae2e148bffd2a1d03ef36e",
     ".aws-workflow/guide/03-first-feature.md": "c491a79f6af2a9f7215c34362c62a5e1a3f97b7c41d54551f6f9714d85f3d0ef",
-    ".aws-workflow/guide/04-maintain-and-release.md": "840a094bb1d7e32627f7b1be26e0555fbdad019b0053d5e64d0cc7dc4250eb3f",
+    ".aws-workflow/guide/04-maintain-and-release.md": "9595c89a335038362e83b4110e449519ac5fc12534148e8b935a374a43dfa9a8",
     ".aws-workflow/guide/05-brownfield-adoption.md": "6b4e4a137fc78a2601e62a67a4f3372218f71192a4cea3b49923754ae357adea",
     ".aws-workflow/guide/06-consultation-interview.md": "c2d4ef99adc99404d8862db885d037d4bc7013357c3bb7ba4f9feaf634f4ade3",
-    ".aws-workflow/guide/07-codespaces.md": "38f87d89edb51b35df3c4d22588747c1357e93298b619f95f0f03883a475c33f",
+    ".aws-workflow/guide/07-codespaces.md": "397370f154aa1bde140d1d4f3b21ec5f6ca34de4d9bc44bb42297a17e5b095d1",
     ".aws-workflow/guide/08-aws-emulator.md": "b12a97ecd6e1699ff792bae6065896c5ce9821996cf4071c14c816ae0efd9391",
     ".aws-workflow/infrastructure/README.md": "f06b383defc6ef43f4061a81979015a50aa4c3474310047752e729486047f594",
     ".aws-workflow/runbooks/README.md": "5b88b70d6a0ace738bccbb4443705d16107722d77c6ad85b0b59b10f67afd183",
@@ -57,7 +57,7 @@
     ".aws-workflow/scripts/README.md": "577ad2b5f3882db0363ccbaa75ff72d6f17b5ab4d8d6fa6f027b47d300dd159c",
     ".aws-workflow/scripts/architecture.mjs": "68d1303f0ab554f74872418c2bcede5bae8792734c61555e0841549865ae8e4c",
     ".aws-workflow/scripts/architecture.py": "3860176097025642c5458f90434d5f1f8a6dfebea8b49021d578840748ff14da",
-    ".aws-workflow/scripts/bootstrap.py": "536fefb8d4e08b52b86d21c5a6ff7a39784acf05b140adb7c2afc87260ca34ce",
+    ".aws-workflow/scripts/bootstrap.py": "3aabd42926b5eb8b6bca1259a2c721c19a9849354058139a8e2166f79e1acb75",
     ".aws-workflow/scripts/check_repository.py": "a8e21077f6fe216dd4d261fefcb37d9078d63b0f15e2225c2c8b32049dba2da7",
     ".aws-workflow/scripts/codex_hooks.py": "bc96f97051d4f0a7a3f38b6a578114b831a2379637860a92d73c802a570e2841",
     ".aws-workflow/scripts/workflow.py": "ae05302ec05f02227b9fdc04215662cd59d93086cee0261981ab246c183d390a",
@@ -68,7 +68,7 @@
     ".aws-workflow/templates/bugfix.md": "4cd3f1e730285f03161fd6451f976eee313ede3d25617f87d0fc99eeed2d6af4",
     ".aws-workflow/templates/decision.md": "03384078d144b7ae231457939727b793339e3ecf495382acf59540da4c398c52",
     ".aws-workflow/templates/design.md": "21717b00a5882a976ed2002263ca12204896a3507588b2b4bbd33c47f7ee69e9",
-    ".aws-workflow/templates/environment-capabilities.md": "c4a7d8b47f986c580b96d7b3cf9dac914f765140f28972e53982c176bd3ccb68",
+    ".aws-workflow/templates/environment-capabilities.md": "691782a61cdf271e60776edc547a11a6294b6bd3c79d5872985102b21b202cd5",
     ".aws-workflow/templates/handoff.md": "cbb05b2b17ee6852522273ef7bdca4952d79864e61083e8e0ab93e6b5381221c",
     ".aws-workflow/templates/project-brief.md": "df813e2e3ebb66d3ee0ebb5cb1ac889e189c96a5e067089b269316a072a17813",
     ".aws-workflow/templates/release.md": "c8cce4b37abce65543f3af755501c67400f99562b0034605eb08bbaa695a5fe0",
@@ -112,5 +112,5 @@
   "project_name": "AWS project",
   "runtime_ignore_block_sha256": "a80b768ad9526713926357da48c40fb20d23ebe3aa4c90ae639332d00edca5ca",
   "schema_version": 2,
-  "source_digest": "688f8fb3cf5b8167f4d7cf72e70b0d4c5752949721d028159a214f6f2990a04c"
+  "source_digest": "186e284154065009c056736169333fd4ecab90c4e10e76c960c79fb61a552cfa"
 }

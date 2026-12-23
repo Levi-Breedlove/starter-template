@@ -13,3 +13,6 @@ For the selected stack, record reproducible build/test commands, dependency and
 artifact retention, persistent data ownership, resource capacity and recovery
 requirements. Prefer native supported capabilities. Keep unused technologies
 out of the baseline; record project-specific exceptions or changed decisions.
+For each extra tool, name the gap in the supported default and how to test
+the replacement. For Docker, verify the context's default Engine builder in
+local and CI commands. Keep exceptions explicit and approved.
