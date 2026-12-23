@@ -17,7 +17,8 @@ Rather than starting with a predetermined architecture, your project takes shape
 - **Build with direction:** Establish what you want to build before implementing it.
 - **Stay organized:** Maintain consistent project documentation, specifications and repository conventions.
 - **Preserve context:** Save decisions and continue development across sessions.
-- **Follow AWS best practices:** Research relevant official AWS guidance throughout development.
+- **Follow upstream best practices:** Use official AWS guidance for AWS decisions and current maintainer documentation for other selected technologies.
+- **Keep development sustainable:** Verify capacity and recovery early, and manage temporary resources, build artifacts and caches throughout development.
 - **Develop securely:** Consider security, permissions, costs and reliability from the beginning.
 - **Verify your work:** Connect requirements and implementation tasks to meaningful tests and evidence.
 

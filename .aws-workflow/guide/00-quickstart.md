@@ -77,6 +77,13 @@ than three consequential questions in a round. It should reuse settled answers.
 You provide business intent and material choices; Codex investigates the technical
 implications. [Consultation guide](06-consultation-interview.md)
 
+During onboarding, identify relevant upstream guides and actual tool versions.
+Use official AWS sources for AWS choices and technology-maintainer guidance for
+other choices. Establish a sustainable development baseline, including capacity
+and recovery, in the existing technology and environment records. Follow the
+[Codespaces lifecycle guide](07-codespaces.md) for container workloads; skip
+irrelevant tooling and do not install or run optional services by default.
+
 ## Follow the work as the artifacts develop
 
 Say `status` for a read-only summary. After selecting structured work, use `python3 .aws-workflow/scripts/workflow.py status --brief` for a direct view. See [how selection works](../docs/reference/efficient-operation.md#select-the-next-outcome). The developer can ask for more detail at any point.

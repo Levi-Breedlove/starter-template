@@ -90,6 +90,30 @@ reproduced failures or a required gate. Stop optional work once sufficient
 evidence exists. Compare efficiency only after correctness, preservation and
 authority requirements pass; report actual measurements and unknown usage.
 
+### Technology-specific guidance and sustainable development
+
+Use AWS Core and official AWS documentation for AWS decisions; use the relevant
+technology maintainer's documentation, versioned manuals, release notes and
+security advisories for non-AWS decisions (for example Docker, GitHub Codespaces,
+Kubernetes, Helm, language runtimes, frameworks and databases). Inspect installed
+versions and existing code first; prefer supported native features over custom
+workarounds. Record the official source, applicable version, decision implication
+and actual verification with the existing technology foundation or work evidence.
+Reuse current evidence; disclose unavailable guidance or untested claims.
+
+At onboarding and before resource-intensive work, check available capacity,
+recovery, dependency versions and local verification prerequisites. For each
+meaningful increment, implement the smallest useful journey, build and test the
+actual artifact and its dependencies, examine failures, retain reproducible
+inputs and evidence, then leave the environment ready for the next increment.
+Container workloads follow the [Codespaces lifecycle guide](.aws-workflow/guide/07-codespaces.md):
+use pinned reusable inputs, minimal builds, explicit persistent data ownership,
+ephemeral test workloads and measured cache/log retention. Apply only to the
+selected stack; do not add Docker or emulators to projects that need neither.
+Routine maintenance is part of delivery, not a separate recurring project.
+Never infer deletion, registry publication, rebuild, resizing, deployment or
+spending authority from these standards.
+
 Use the relevant official Agent Toolkit for AWS plugins available on this
 Codex surface and current official public documentation. Follow
 [.aws-workflow/guide/02-aws-guidance-and-access.md](.aws-workflow/guide/02-aws-guidance-and-access.md)

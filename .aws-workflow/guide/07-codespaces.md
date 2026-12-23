@@ -6,6 +6,59 @@ The ordinary in-session consultation works even when optional nested native
 execution is unavailable. This template does not provision or authenticate a
 client, install packages, alter trust, or create a background process.
 
+## Sustainable development and container lifecycle
+
+At first use, and before a heavy build or integration cycle, inspect relevant
+local capacity and recovery requirements. Record the observed filesystem, free
+space, inode availability, tool versions, required build/test peak and safety
+margin in the mapped environment record. Use ordinary work receipts for changes;
+a new report or monitoring script is not needed on every iteration.
+
+For container projects only, first use built-in read-only diagnostics (when
+supported by the installed versions and available Docker connection):
+
+```sh
+df -hT
+df -i
+docker system df -v
+docker ps -a --size
+docker image ls --digests
+docker volume ls
+docker buildx ls
+docker buildx du
+```
+
+Reconcile filesystem usage with Docker shared/unique layers, BuildKit caches,
+container writable layers, named and anonymous volumes, logs, dependency caches,
+worktrees, archives and extensions. Do not sum shared image sizes. Classify
+objects by ownership, requirement, reproducibility and recovery needs; measure
+actual reclaimed bytes and repeat-build peak consumption when cleanup is approved.
+
+Use the selected project's existing Dockerfile and Compose model. Prefer
+multi-stage/minimal runtime images, pinned reusable bases and dependencies,
+`.dockerignore` exclusions, a single canonical local integration project where
+appropriate, named persistent volumes, and temporary tests and opt-in auxiliary
+services. Reuse tested artifacts across verification; bound caches/logs with
+supported settings appropriate to observed demand. Keep necessary release
+identities and recoverable artifacts, not a local copy of each checkpoint.
+Durable registry retention requires separate authorization and access.
+
+Do not run a broad prune, full Codespace rebuild, volume removal, resizing or
+other destructive operation merely because space is low. Confirm exact targets,
+ownership, preservation, recoverability, expected bytes and authority first.
+Normal test teardown follows the project's authorized lifecycle and must not
+remove persistent data or protected evidence. If storage remains insufficient,
+stop the affected build and explain the measured gap. Preserve current work and
+apply other independent, authorized improvements instead.
+
+Official sources: [Docker build practices](https://docs.docker.com/build/building/best-practices/),
+[Docker disk usage](https://docs.docker.com/reference/cli/docker/system/df/),
+[BuildKit cache usage](https://docs.docker.com/reference/cli/docker/buildx/du/),
+[Compose teardown](https://docs.docker.com/reference/cli/docker/compose/down/),
+[Codespaces rebuild behavior](https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace).
+Review version-specific upstream guidance before applying a change; a read-only
+inventory does not prove the environment is ready or a cleanup is safe.
+
 ## Check the correct execution context
 
 Open a **regular VS Code integrated terminal in Codespaces**, rather than a shell
