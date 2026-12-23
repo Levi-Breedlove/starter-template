@@ -1,5 +1,15 @@
 # Current handoff
 
+**December 23, 2026 | Storage lifecycle patch.** [v1.1.2 qualification](releases/storage-1.1.2.md)
+records 233 passing Ubuntu tests, repeated default-builder checks, independent
+review and a fresh consultation. For promotion verify the [default branch](https://github.com/Levi-Breedlove/starter-template/tree/template)
+and [v1.1.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.1.2)
+against distribution `fff9e9fcac93548e3f77e5ca8a107d6865d01192`. Verify the same pin in
+Project Scaffolder and retain the private backup. Git and Site release records
+govern publication status. Existing projects require separate adoption.
+
+## Previous qualification
+
 **December 22, 2026 | Development lifecycle patch.** [v1.1.1 qualification](../evidence/0006-story-delivery/lifecycle-1.1.1.md) covers the stack-specific documentation, capacity and recovery checks, and conditional Docker guidance. All 231 Linux tests passed. Both builds produced the same 106-file tree. The existing-project checks preserved local edits. A fresh ChatGPT session completed the owner-approved first-use check. Native Codespaces startup was outside this release check.
 
 **Release verification.** Compare the [default template](https://github.com/Levi-Breedlove/starter-template/tree/template) and [version tags](https://github.com/Levi-Breedlove/starter-template/tags) with the qualified distribution `aa0a1db9cf403778181a61cf53fafa85aebc762c`. The Project Scaffolder bundle should use that same revision. The previous distribution [v1.1.0](https://github.com/Levi-Breedlove/starter-template/tree/v1.1.0) remains available for recovery. Existing repositories keep their own project records.
