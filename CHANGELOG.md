@@ -1,6 +1,11 @@
 # Release and upgrade notes
 
-## Unreleased candidate
+## 1.1.1
+
+- Use the maintainer's versioned guidance for each technology, and record the decision and verification in existing project records.
+- Check capacity and recovery early. For container projects, track shared storage, temporary workloads, persistent data and retention. The template adds no runtime or automatic cleanup.
+
+## 1.1.0
 
 - Resume the selected eligible story with its pass condition and rejection case. Use `status --brief` for the short view.
 - Show remaining active effort separately from waiting. Existing tasks keep their IDs, review gates and execution policy. New story fields are opt-in.

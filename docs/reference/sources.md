@@ -27,4 +27,21 @@ The GitHub, feature planning, architecture diagram and decision record reference
 | Existing resources | [CloudFormation import](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/import-resources-manually.html) | Adoption validation limitations. |
 | Deployed divergence | [CloudFormation drift](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html) | Coverage and observation limitations. |
 
+## Technology-specific guidance
+
+For non-AWS choices, consult the maintainer's applicable version of official
+documentation, release notes and security advisories, not AWS documentation
+alone. Record the actual version, source, implication and verification in the
+mapped technology or work record. Do not infer availability from a link.
+
+Container and Codespaces guidance reviewed on 2026-12-22:
+
+| Topic | Primary source | Use |
+| --- | --- | --- |
+| Container build design | [Docker build best practices](https://docs.docker.com/build/building/best-practices/) | Use appropriate multi-stage builds, shared stages, trusted bases and small runtime images. |
+| Image and container storage | [Docker disk usage](https://docs.docker.com/reference/cli/docker/system/df/) | Reconcile shared and unique storage rather than adding virtual image sizes. |
+| Build cache | [Buildx disk usage](https://docs.docker.com/reference/cli/docker/buildx/du/) | Inspect the relevant builder's cache and reclaimable/shared records. |
+| Local stack lifecycle | [Compose teardown](https://docs.docker.com/reference/cli/docker/compose/down/) | Respect project scope, persistent data ownership and actual cleanup permission. |
+| Codespace recovery | [Codespaces rebuild](https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace) | Understand cache and persistence boundaries before any rebuild. |
+
 Documentation review is not a live client test. Fixture results, actual client observations and eventual AWS outcomes are recorded separately under the relevant work item. No video-derived implementation claim is required by the current build; historical research delivery is retained only as a historical receipt.

@@ -1,8 +1,14 @@
 # Current handoff
 
-**Previous release.** The verified predecessor is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2), commit `028d20f7e8cb43de7b962cf61c255e3350b96af6`. Its [maintenance pull request](https://github.com/Levi-Breedlove/starter-template/pull/3) records the tested distribution and release scope.
+**December 22, 2026 | Development lifecycle patch.** [v1.1.1 qualification](../evidence/0006-story-delivery/lifecycle-1.1.1.md) covers the stack-specific documentation, capacity and recovery checks, and conditional Docker guidance. All 231 Linux tests passed. Both builds produced the same 106-file tree. The existing-project checks preserved local edits. A fresh ChatGPT session completed the owner-approved first-use check. Native Codespaces startup was outside this release check.
 
-**December 15 qualification.** [Story delivery](../specs/0006-story-delivery/tasks.md) is complete for the reviewed source. The [current qualification](../evidence/0006-story-delivery/qualification.md) records the updated evidence, 230 Linux checks, reproducible package, real upgrade and independent review. The [December 13 checks](../evidence/0006-story-delivery/verification.md) are retained for their original revision.
+**Release verification.** Compare the [default template](https://github.com/Levi-Breedlove/starter-template/tree/template) and [version tags](https://github.com/Levi-Breedlove/starter-template/tags) with the qualified distribution `aa0a1db9cf403778181a61cf53fafa85aebc762c`. The Project Scaffolder bundle should use that same revision. The previous distribution [v1.1.0](https://github.com/Levi-Breedlove/starter-template/tree/v1.1.0) remains available for recovery. Existing repositories keep their own project records.
+
+## Earlier release history
+
+**Predecessor to v1.1.0.** The verified predecessor is [v1.0.2](https://github.com/Levi-Breedlove/starter-template/tree/v1.0.2), commit `028d20f7e8cb43de7b962cf61c255e3350b96af6`. Its [maintenance pull request](https://github.com/Levi-Breedlove/starter-template/pull/3) records the tested distribution and release scope.
+
+**December 15 qualification.** [Story delivery](../specs/0006-story-delivery/tasks.md) is complete for the reviewed source. The [December 15 qualification](../evidence/0006-story-delivery/qualification.md) records the updated evidence, 230 Linux checks, reproducible package, real upgrade and independent review. The [December 13 checks](../evidence/0006-story-delivery/verification.md) are retained for their original revision.
 
 **v1.1.0 handoff.** The [first consultation](../evidence/0006-story-delivery/first-consultation.md) passed in Work Mode. The [release package](releases/starter-story-delivery.md) identifies the exact distribution, recovery point and scope. Check the live [template branch](https://github.com/Levi-Breedlove/starter-template/tree/template) and [version tags](https://github.com/Levi-Breedlove/starter-template/tags) for promotion status. Existing application repositories retain their own release history.
 

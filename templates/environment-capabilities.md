@@ -33,6 +33,16 @@ Record the client version, installed plugin version (when reported), upstream so
 - Do not install another plugin copy to work around an uninvestigated availability mismatch. Record the missing capability and supported remedy.
 - Test operational access only under an explicit task authorization with named environment and limits.
 
+## Sustainable environment baseline (only applicable checks)
+
+Record measured filesystem and inode headroom, relevant dependency/runtime
+versions, reproducible build/test inputs and recovery evidence. For container
+workloads record image unique/shared layers, containers, volumes, build cache,
+log/archive usage, measured peak demand and margin; identify the owner and
+retention/recovery policy of persistent data and release artifacts. Mark
+unmeasured results unknown. Reuse the existing handoff for subsequent changes;
+no automatic pruning, rebuilding or metered operation is authorized.
+
 ## Gaps and next action
 
 | Missing capability | Work affected | Evidence | Smallest supported remedy | Authorization needed, if any |
