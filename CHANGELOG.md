@@ -1,13 +1,16 @@
 # Release and upgrade notes
 
-## Unreleased candidate
+## 1.1.1
+
+- Use the maintainer's versioned guidance for each technology, and record the decision and verification in existing project records.
+- Check capacity and recovery early. For container projects, track shared storage, temporary workloads, persistent data and retention. The template adds no runtime or automatic cleanup.
+
+## 1.1.0
 
 - Resume the selected eligible story with its pass condition and rejection case. Use `status --brief` for the short view.
 - Show remaining active effort separately from waiting. Existing tasks keep their IDs, review gates and execution policy. New story fields are opt-in.
 - Plan vertical slices around demonstrable outcomes. Record each failure case and the reason for each dependency.
 - Generate editable draw.io and SVG views from a project-owned architecture model using the included diagram guide. The starter contains no project diagram. Rendering uses Node.js and a verified official icon archive. Neither is needed for ordinary planning.
-
-- Make technology-specific upstream documentation, environment capacity and sustainable build/test/container lifecycle part of ordinary application onboarding and delivery. Preserve approval boundaries and existing project-owned records; no new runtime or automatic cleanup is introduced.
 
 ## 1.0.2
 
