@@ -4,7 +4,7 @@
   "title": "Consult once and resume verified user outcomes",
   "mode": "brownfield",
   "route": "quick",
-  "phase": "complete",
+  "phase": "implementation",
   "artifacts": {
     "requirements": "requirements.md",
     "design": "design.md",
@@ -384,6 +384,31 @@
         "scripts/bootstrap.py",
         "templates/environment-capabilities.md",
         "tests/test_bootstrap.py"
+      ],
+      "reopened_tasks": [
+        "T-002",
+        "T-003"
+      ]
+    },
+    {
+      "id": "SYNC-0003",
+      "observed_at": "2026-12-23T08:03:41.581724+00:00",
+      "reason": "Storage placement, builder selection and repeated-cycle checks change seeded project guidance and installer coverage. Requalify the affected consultation and distribution checks while retaining the prior release evidence.",
+      "preview_fingerprint": "6f075291cd6564f984513dc8f7df09d87b9db6e0183420401c9ef45ef95652dc",
+      "from_phase": "complete",
+      "to_phase": "implementation",
+      "changed_paths": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "distribution/README.md.in",
+        "docs/reference/sources.md",
+        "guide/00-quickstart.md",
+        "guide/04-maintain-and-release.md",
+        "guide/07-codespaces.md",
+        "scripts/bootstrap.py",
+        "templates/environment-capabilities.md",
+        "tests/test_bootstrap.py",
+        "tests/test_distribution.py"
       ],
       "reopened_tasks": [
         "T-002",

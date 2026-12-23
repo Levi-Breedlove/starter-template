@@ -115,6 +115,36 @@ class BootstrapTests(unittest.TestCase):
         self.assertEqual((self.target / "project/tech.md").read_text(encoding="utf-8"),
                          "# Existing company technology standards\n")
 
+    def test_storage_policy_reaches_both_adoption_modes(self):
+        source = SCRIPT.parents[1]
+        policy = (source / "AGENTS.md").read_text(encoding="utf-8").split(
+            "Use native tooling across the repository.", 1)[1].split("At onboarding", 1)[0]
+        self.assertIn("default Docker Engine builder", policy)
+        self.assertIn("success and failure", policy)
+        for mode in ("greenfield", "brownfield"):
+            with self.subTest(mode=mode):
+                target = self.base / mode
+                target.mkdir()
+                prior = b"# Project rules\nPreserve this workflow.\n"
+                if mode == "brownfield":
+                    (target / "AGENTS.md").write_bytes(prior)
+                before = snapshot(target)
+                plan = bootstrap.build_plan(source, target, mode, visible_records=(mode == "greenfield"))
+                self.assertEqual(before, snapshot(target))
+                files = {item.relative: item.content for item in plan.writes}
+                self.assertIn(policy, files["AGENTS.md"].decode())
+                if mode == "brownfield":
+                    self.assertTrue(files["AGENTS.md"].startswith(prior))
+                guide = files[".aws-workflow/guide/07-codespaces.md"].decode()
+                for term in ("backing mount", "BUILDX_BUILDER", "TemporaryDirectory",
+                             "docker compose run --rm", "recovery margin", "controlled failure"):
+                    self.assertIn(term, guide)
+                record = files[plan.paths["environment_capabilities"]].decode()
+                self.assertIn("memory limit", record)
+                self.assertIn("post-run usage", record)
+                self.assertFalse(any(Path(p).name in {"Dockerfile", "compose.yaml", "daemon.json"}
+                                     or p.startswith(".github/workflows/") for p in files))
+
     def test_greenfield_preview_has_no_effect_and_apply_starts_fresh(self):
         before_source = snapshot(self.source)
         plan = self.plan()

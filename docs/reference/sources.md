@@ -43,5 +43,9 @@ Container and Codespaces guidance reviewed on 2026-12-22:
 | Build cache | [Buildx disk usage](https://docs.docker.com/reference/cli/docker/buildx/du/) | Inspect the relevant builder's cache and reclaimable/shared records. |
 | Local stack lifecycle | [Compose teardown](https://docs.docker.com/reference/cli/docker/compose/down/) | Respect project scope, persistent data ownership and actual cleanup permission. |
 | Codespace recovery | [Codespaces rebuild](https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace) | Understand cache and persistence boundaries before any rebuild. |
+| Builder selection | [Docker builders](https://docs.docker.com/build/builders/) | Check the context, driver and overrides before assuming which builder is active. |
+| Build retention | [Cache optimization](https://docs.docker.com/build/cache/optimize/) and [garbage collection](https://docs.docker.com/build/cache/garbage-collection/) | Reuse stable layers and check the builder's native retention settings. |
+| One-off workloads | [Compose run](https://docs.docker.com/reference/cli/docker/compose/run/) and [tmpfs mounts](https://docs.docker.com/engine/storage/tmpfs/) | Remove one-off containers, bound memory use and account for swap. |
+| Scoped scratch | [Python temporary files](https://docs.python.org/3/library/tempfile.html) | Prefer scoped directories with automatic cleanup, including on exceptions. |
 
 Documentation review is not a live client test. Fixture results, actual client observations and eventual AWS outcomes are recorded separately under the relevant work item. No video-derived implementation claim is required by the current build; historical research delivery is retained only as a historical receipt.

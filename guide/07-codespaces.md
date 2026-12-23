@@ -8,11 +8,54 @@ client, install packages, alter trust, or create a background process.
 
 ## Sustainable development and container lifecycle
 
-At first use, and before a heavy build or integration cycle, inspect relevant
-local capacity and recovery requirements. Record the observed filesystem, free
-space, inode availability, tool versions, required build/test peak and safety
-margin in the mapped environment record. Use ordinary work receipts for changes;
-a new report or monitoring script is not needed on every iteration.
+### Choose storage by lifetime
+
+Start with the smallest useful test. At onboarding and before a costly step,
+inspect only the resources it needs. Use the mapped environment record for
+changes and keep a compact result with the existing check.
+
+| Need | Default | Verify |
+| --- | --- | --- |
+| Small, disposable data | Framework-native in-memory fixtures when behavior is equivalent | Check memory headroom. Use the real engine separately for dialect, locking, migrations and restart behavior. |
+| Larger fixtures, extraction or scratch output | A private, per-run temporary directory on a filesystem with space | Use a scoped helper such as Python's `TemporaryDirectory` or a shell trap with `mktemp -d`. Clean only the owned directory on normal exit and handled failure. |
+| Disposable Linux container files | Size-limited `tmpfs` only when memory permits | It can swap. Verify the mount and the container memory limit. Use disk for large or unpredictable writes. |
+| Reproducible, expensive inputs | Native dependency and build caches with measured size or age limits | A cold build must still work. Confirm reuse on the next build and monitor retained bytes. |
+| Development database or other state needed after recreation | An explicitly owned named volume or approved durable path | Separate test data. Check restart and recreation, and independently verify recovery before removal. |
+| Unique work and release evidence | Git for source, approved protected backups for unique data, approved registry for release digests and rollback | Verify the remote revision or restore, keep a small receipt and follow retention policy. Never rely on a cache or scratch copy for recovery. |
+
+Keep secrets out of fixtures, image layers, archives and logs. Use the approved
+secret mechanism. Save only necessary sanitized diagnostics before teardown.
+After interruption, inspect any leftovers and confirm ownership and authority
+before removal. A hard kill can skip cleanup. Codespaces preserves the workspace
+across container rebuilds. A workspace copy alone cannot recover a lost Codespace.
+
+### Size each operation independently
+
+On Linux inspect the real paths, including the actual working directory and
+the temporary directory selected by the tool. For example:
+
+```sh
+scratch="${TMPDIR:-/tmp}"
+findmnt -T "$scratch"
+df -B1 -T . "$scratch"
+df -i . "$scratch"
+```
+
+`/tmp` may share the workspace disk. Check the backing mount, quotas and
+available inodes. Count a shared filesystem once. Check effective memory
+limits and usage separately (for example, cgroup v2 `memory.max` and
+`memory.current`, including parent limits). A tmpfs size is no promise of
+available RAM. Account for concurrent tasks and temporary expansion.
+
+For quick tests, integration, image builds and scans, compare available
+resources with that operation's additional peak demand plus a justified
+recovery margin. Respect approved limits. Avoid a universal free-space
+percentage or applying a clean build estimate to a quick test. When demand is
+unknown, run a bounded, monitored trial if permitted and safe. Otherwise report
+the missing measurement. Hold only the affected operation. Keep independent
+security and release gates intact.
+
+### Use Docker only for container workloads
 
 For container projects only, first use built-in read-only diagnostics (when
 supported by the installed versions and available Docker connection):
@@ -20,13 +63,25 @@ supported by the installed versions and available Docker connection):
 ```sh
 df -hT
 df -i
+docker context show
+docker buildx ls
+docker buildx inspect
 docker system df -v
 docker ps -a --size
 docker image ls --digests
 docker volume ls
-docker buildx ls
-docker buildx du
 ```
+
+Verify the approved context, endpoint and its default Docker Engine builder
+with the `docker` driver and bundled BuildKit. Inspect local scripts, Compose
+and CI for `BUILDX_BUILDER`, `--builder`, builder setup actions and context
+overrides. A selected Buildx builder can differ from the one used by
+`docker build`. Prefer ordinary `docker build` with no overrides. Inspect the
+correct cache with `docker buildx du --builder NAME` using the verified name.
+If the builder differs, resolve the selection for this invocation or report
+the conflict. Do not silently change shared settings, provision a second
+builder or replace an approved pipeline. Require a documented capability gap,
+approval and equivalence checks for any exception.
 
 Reconcile filesystem usage with Docker shared/unique layers, BuildKit caches,
 container writable layers, named and anonymous volumes, logs, dependency caches,
@@ -42,6 +97,25 @@ services. Reuse tested artifacts across verification; bound caches/logs with
 supported settings appropriate to observed demand. Keep necessary release
 identities and recoverable artifacts, not a local copy of each checkpoint.
 Durable registry retention requires separate authorization and access.
+
+Keep stable dependencies before frequently changed code in the Dockerfile.
+Use native BuildKit garbage collection and log rotation where supported.
+Review existing limits before proposing changes. Avoid per-run cache purges.
+Use Compose profiles for optional services. Run one-off tests with
+`docker compose run --rm SERVICE` or reuse a running service. The flag removes
+the one-off container. Check dependencies, logs, volumes and bind mounts
+separately. A normal `docker compose down` preserves named volumes. Never use
+`--volumes` as routine teardown. Build, scan and exercise the actual candidate
+with its dependencies early, then verify the exact release digest before
+authorized promotion.
+
+### Check the next cycle
+
+Record before, peak (when observed) and after values by resource. Repeat with
+unchanged inputs and exercise a controlled failure. Verify no abandoned test
+containers, databases or scratch files, intentional state survives recreation,
+and cache growth settles within the chosen bound. Investigate unexplained
+growth. A before/after delta alone cannot establish the peak.
 
 Do not run a broad prune, full Codespace rebuild, volume removal, resizing or
 other destructive operation merely because space is low. Confirm exact targets,
